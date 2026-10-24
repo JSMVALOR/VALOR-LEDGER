@@ -12,13 +12,12 @@ import {
   List, 
   LayoutGrid, 
   Columns3,
-  ExternalLink,
+  ChevronRight,
   Save, 
   Trash2, 
   User,
   SlidersHorizontal,
   Clock,
-  PhoneCall,
   PhoneOff,
   PhoneMissed,
   Sparkles,
@@ -26,8 +25,6 @@ import {
   Calendar,
   Compass,
   ArrowRight,
-  TrendingUp,
-  ShieldCheck,
   CheckCircle2,
   Plus
 } from 'lucide-react';
@@ -81,7 +78,7 @@ export function LeadsPage() {
     isCloudSynced
   } = useStore();
 
-  const [searchParams, setSearchParams] = useSearchParams();
+  const [searchParams] = useSearchParams();
 
   // URL query sync with Scraper
   const queryFilter = searchParams.get('filter');
@@ -247,7 +244,6 @@ export function LeadsPage() {
         link.click();
         document.body.removeChild(link);
       } catch (e) {
-        // Fallback
         window.location.href = `tel:${cleanPhone}`;
       }
     }
@@ -377,56 +373,69 @@ export function LeadsPage() {
   };
 
   return (
-    <div className="space-y-5 max-w-7xl mx-auto w-full pb-24 md:pb-10 font-sans">
+    <div className="space-y-6 max-w-[1700px] mx-auto w-full pb-24 md:pb-12 font-sans">
       
-      {/* 1. PCL ERP INSPIRED FROSTED MASTER BANNER */}
-      <div className="relative overflow-hidden rounded-3xl bg-white/90 backdrop-blur-2xl border border-slate-200/90 p-5 sm:p-7 shadow-sm">
-        {/* Subtle ambient gradient glows */}
-        <div className="absolute top-0 right-0 w-80 h-80 bg-blue-500/5 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
-        <div className="absolute bottom-0 left-1/3 w-64 h-64 bg-indigo-500/5 rounded-full blur-3xl pointer-events-none" />
+      {/* 1. PCL ERP ELEVATED FROSTED MASTER BANNER (CLEAN & PERFECTLY ALIGNED) */}
+      <div className="relative overflow-hidden rounded-3xl bg-white/95 backdrop-blur-2xl border border-slate-200/90 p-6 sm:p-7 lg:p-8 shadow-sm">
+        {/* Subtle ambient gradient corner glows */}
+        <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl pointer-events-none -mr-24 -mt-24" />
+        <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-indigo-500/5 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
-          <div className="flex items-start sm:items-center gap-4">
-            <div className="w-13 h-13 sm:w-16 sm:h-16 rounded-2xl bg-blue-50 border border-blue-200/80 text-blue-600 flex items-center justify-center shrink-0 shadow-xs">
+        <div className="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-6">
+          
+          {/* Left Title & Breadcrumbs */}
+          <div className="flex items-start sm:items-center gap-5 min-w-0">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-blue-50 border border-blue-200/80 text-blue-600 flex items-center justify-center shrink-0 shadow-xs">
               <Building2 className="w-7 h-7 sm:w-8 sm:h-8 text-blue-600" />
             </div>
             
-            <div className="space-y-1">
+            <div className="space-y-1.5 min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[10px] font-black uppercase tracking-widest text-blue-600">
-                  PROSPECT REGISTRY / COMMERCIAL PIPELINE
-                </span>
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 border border-emerald-200 text-emerald-700">
+                <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[11px] font-black uppercase tracking-widest">
+                  <span className="text-blue-600">PROSPECT REGISTRY</span>
+                  <ChevronRight className="w-3 h-3 text-slate-300 shrink-0" />
+                  <span className="text-slate-400">COMMERCIAL PIPELINE</span>
+                </nav>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-50 border border-emerald-200 text-emerald-700">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                   Direct Radar Sync Live
                 </span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+
+              <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight leading-tight">
                 Active Commercial Outreach
               </h1>
-              <p className="text-xs text-slate-500 max-w-xl">
-                Tap <b>Call Now</b> to auto-claim any prospect, initiate the call, and record outcomes with 1 tap. Deeply synchronized with SMB Radar.
+              
+              <p className="text-xs sm:text-sm text-slate-500 font-medium max-w-2xl leading-relaxed">
+                Tap <b>Call Now</b> to auto-claim any prospect, initiate the dialer, and log results with 1 tap. Deeply synchronized with SMB Radar.
               </p>
             </div>
           </div>
 
-          {/* Quick Header Actions */}
-          <div className="flex flex-wrap items-center gap-2 pt-2 md:pt-0">
-            {/* Direct Sync Button: Jump to Scraper with current filters */}
+          {/* Right Action Cluster: Single Aligned Harmonious Row */}
+          <div className="flex items-center gap-2.5 flex-wrap sm:flex-nowrap justify-start xl:justify-end shrink-0 pt-2 xl:pt-0">
+            <button
+              onClick={() => setOpenAddModal(true)}
+              className="px-4 py-2.5 bg-slate-900 hover:bg-slate-800 active:scale-98 text-white text-xs font-extrabold rounded-xl flex items-center gap-2 shadow-xs transition-all"
+            >
+              <Plus className="w-4 h-4" />
+              <span>Add Lead</span>
+            </button>
+
             <Link
               to={`/radar?industry=${encodeURIComponent(industryFilter !== 'All' ? industryFilter : '')}&city=${encodeURIComponent(cityFilter !== 'All' ? cityFilter : '')}`}
-              className="px-3.5 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-sm transition-all active:scale-98"
+              className="px-4 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 active:scale-98 text-white text-xs font-extrabold rounded-xl flex items-center gap-2 shadow-xs transition-all"
               title="Launch SMB Radar for targeted discovery"
             >
               <Compass className="w-4 h-4" />
               <span>Launch SMB Radar</span>
-              <span className="hidden sm:inline text-[10px] bg-white/20 px-1.5 py-0.5 rounded-md font-semibold">Discovery</span>
+              <span className="text-[9px] bg-white/20 px-1.5 py-0.5 rounded-md uppercase tracking-wider font-extrabold">Discovery</span>
             </Link>
 
             <button
               onClick={handleRefresh}
               disabled={isRefreshing || isLoadingCloud}
-              className="px-3 py-2 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold rounded-xl flex items-center gap-1.5 transition-colors shadow-2xs"
+              className="px-3.5 py-2.5 bg-white hover:bg-slate-50 active:scale-98 border border-slate-200/90 text-slate-700 text-xs font-bold rounded-xl flex items-center gap-1.5 transition-all shadow-2xs"
               title="Sync latest from Supabase PostgreSQL"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing || isLoadingCloud ? 'animate-spin text-blue-600' : 'text-slate-400'}`} />
@@ -435,79 +444,100 @@ export function LeadsPage() {
 
             <button
               onClick={handleExportCSV}
-              className="px-3 py-2 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-semibold rounded-xl flex items-center gap-1.5 transition-colors shadow-2xs"
+              className="px-3.5 py-2.5 bg-white hover:bg-slate-50 active:scale-98 border border-slate-200/90 text-slate-700 text-xs font-bold rounded-xl flex items-center gap-1.5 transition-all shadow-2xs"
+              title="Export filtered leads to CSV"
             >
               <Download className="w-3.5 h-3.5 text-slate-400" />
               <span className="hidden sm:inline">Export</span>
             </button>
-
-            <button
-              onClick={() => setOpenAddModal(true)}
-              className="px-3.5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 transition-all shadow-xs active:scale-98"
-            >
-              <Plus className="w-4 h-4" />
-              <span>Add Lead</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Tactical Metric Tiles */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-5 pt-5 border-t border-slate-100">
-          <div className="p-3 rounded-2xl bg-slate-50/80 border border-slate-200/60">
-            <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider block">Total Pipeline Value</span>
-            <span className="text-lg sm:text-xl font-extrabold text-slate-900 font-numeric block mt-0.5">
-              ₹{(totalPipelineValue / 100000).toFixed(1)}L
-            </span>
-            <span className="text-[10px] text-slate-500 font-medium">{leads.length} accounts indexed</span>
           </div>
 
-          <div className="p-3 rounded-2xl bg-amber-50/60 border border-amber-200/60">
-            <span className="text-[10px] uppercase font-bold text-amber-700 tracking-wider block flex items-center gap-1">
-              <Flame className="w-3 h-3 text-amber-500" /> Needs Website
-            </span>
-            <span className="text-lg sm:text-xl font-extrabold text-amber-900 font-numeric block mt-0.5">
-              {countNoWebsite}
-            </span>
-            <span className="text-[10px] text-amber-700 font-medium">₹10K package targets</span>
-          </div>
-
-          <div className="p-3 rounded-2xl bg-blue-50/60 border border-blue-200/60">
-            <span className="text-[10px] uppercase font-bold text-blue-700 tracking-wider block flex items-center gap-1">
-              <Compass className="w-3 h-3 text-blue-500" /> Radar Fresh
-            </span>
-            <span className="text-lg sm:text-xl font-extrabold text-blue-900 font-numeric block mt-0.5">
-              {countRadarFresh}
-            </span>
-            <span className="text-[10px] text-blue-700 font-medium">Ready for first outreach</span>
-          </div>
-
-          <div className="p-3 rounded-2xl bg-emerald-50/60 border border-emerald-200/60">
-            <span className="text-[10px] uppercase font-bold text-emerald-700 tracking-wider block flex items-center gap-1">
-              <CheckCircle2 className="w-3 h-3 text-emerald-500" /> Demos & Won
-            </span>
-            <span className="text-lg sm:text-xl font-extrabold text-emerald-900 font-numeric block mt-0.5">
-              {countMeetings + countWon}
-            </span>
-            <span className="text-[10px] text-emerald-700 font-medium">{countWon} won deals</span>
-          </div>
         </div>
       </div>
 
-      {/* 2. TOOLBAR WITH SEGMENT TABS & VIEW SWITCHER */}
+      {/* 2. DEDICATED PCL ERP STATS GRID (BREATHABLE, STANDALONE ROW) */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 w-full">
+        {/* Total Pipeline */}
+        <div className="bg-white/95 backdrop-blur-xl border border-slate-200/90 rounded-3xl p-5 sm:p-6 flex flex-col justify-between shadow-2xs hover:shadow-xs transition-all">
+          <span className="text-[11px] font-black uppercase tracking-widest text-slate-400">Total Pipeline Value</span>
+          <span className="text-3xl font-black text-slate-900 mt-2 font-numeric">
+            ₹{(totalPipelineValue / 100000).toFixed(1)}L
+          </span>
+          <span className="text-[11px] text-slate-500 font-medium mt-1">
+            {leads.length} commercial accounts indexed
+          </span>
+        </div>
+
+        {/* Needs Website */}
+        <div className="bg-white/95 backdrop-blur-xl border border-amber-200/80 rounded-3xl p-5 sm:p-6 flex flex-col justify-between shadow-2xs hover:shadow-xs transition-all">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-black uppercase tracking-widest text-amber-700 flex items-center gap-1.5">
+              <Flame className="w-3.5 h-3.5 text-amber-500" /> Needs Website
+            </span>
+            <span className="text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">
+              🔥 ₹10K Targets
+            </span>
+          </div>
+          <span className="text-3xl font-black text-amber-900 mt-2 font-numeric">
+            {countNoWebsite}
+          </span>
+          <span className="text-[11px] text-amber-700/90 font-medium mt-1">
+            Offices & chambers without website
+          </span>
+        </div>
+
+        {/* Radar Fresh */}
+        <div className="bg-white/95 backdrop-blur-xl border border-blue-200/80 rounded-3xl p-5 sm:p-6 flex flex-col justify-between shadow-2xs hover:shadow-xs transition-all">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-black uppercase tracking-widest text-blue-700 flex items-center gap-1.5">
+              <Compass className="w-3.5 h-3.5 text-blue-500" /> Radar Fresh
+            </span>
+            <span className="text-[10px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md border border-blue-200">
+              ⚡ Verified
+            </span>
+          </div>
+          <span className="text-3xl font-black text-blue-900 mt-2 font-numeric">
+            {countRadarFresh}
+          </span>
+          <span className="text-[11px] text-blue-700/90 font-medium mt-1">
+            Ready for initial call wave
+          </span>
+        </div>
+
+        {/* Demos & Won */}
+        <div className="bg-white/95 backdrop-blur-xl border border-emerald-200/80 rounded-3xl p-5 sm:p-6 flex flex-col justify-between shadow-2xs hover:shadow-xs transition-all">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-black uppercase tracking-widest text-emerald-700 flex items-center gap-1.5">
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" /> Demos & Won
+            </span>
+            <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
+              🏆 Closed
+            </span>
+          </div>
+          <span className="text-3xl font-black text-emerald-900 mt-2 font-numeric">
+            {countMeetings + countWon}
+          </span>
+          <span className="text-[11px] text-emerald-700/90 font-medium mt-1">
+            {countWon} won deals · {countMeetings} active meetings
+          </span>
+        </div>
+      </div>
+
+      {/* 3. TOOLBAR WITH FROSTED CAPSULE TABS & VIEW SWITCHER */}
       <div className="space-y-3">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           
-          {/* Segment Pills */}
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
+          {/* Segment Pills Inside Frosted Capsule */}
+          <div className="p-1.5 bg-slate-100/90 backdrop-blur-md rounded-2xl border border-slate-200/80 flex items-center gap-1 overflow-x-auto no-scrollbar shadow-2xs">
             <button
               onClick={() => { setFilterMode('all'); setVisibleCount(30); }}
               className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
                 filterMode === 'all'
                   ? 'bg-slate-900 text-white shadow-xs'
-                  : 'bg-white border border-slate-200/80 text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/80'
               }`}
             >
-              All Accounts ({leads.length})
+              All ({leads.length})
             </button>
 
             <button
@@ -515,7 +545,7 @@ export function LeadsPage() {
               className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap ${
                 filterMode === 'radar-fresh'
                   ? 'bg-blue-600 text-white shadow-xs'
-                  : 'bg-blue-50/80 border border-blue-200/80 text-blue-700 hover:bg-blue-100'
+                  : 'text-blue-700 hover:bg-blue-50/80'
               }`}
             >
               <Compass className="w-3.5 h-3.5" />
@@ -527,7 +557,7 @@ export function LeadsPage() {
               className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap ${
                 filterMode === 'no-website'
                   ? 'bg-amber-600 text-white shadow-xs'
-                  : 'bg-amber-50/80 border border-amber-200/80 text-amber-800 hover:bg-amber-100'
+                  : 'text-amber-800 hover:bg-amber-50/80'
               }`}
             >
               <Flame className="w-3.5 h-3.5 text-amber-500" />
@@ -539,7 +569,7 @@ export function LeadsPage() {
               className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap ${
                 filterMode === 'has-website'
                   ? 'bg-slate-900 text-white shadow-xs'
-                  : 'bg-white border border-slate-200/80 text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/80'
               }`}
             >
               <Globe className="w-3.5 h-3.5 text-slate-400" />
@@ -552,7 +582,7 @@ export function LeadsPage() {
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap ${
                   filterMode === 'my-leads'
                     ? 'bg-indigo-600 text-white shadow-xs'
-                    : 'bg-white border border-slate-200/80 text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-white/80'
                 }`}
               >
                 <User className="w-3.5 h-3.5 text-indigo-500" />
@@ -565,7 +595,7 @@ export function LeadsPage() {
               className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap ${
                 filterMode === 'meetings'
                   ? 'bg-purple-600 text-white shadow-xs'
-                  : 'bg-white border border-slate-200/80 text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/80'
               }`}
             >
               <Calendar className="w-3.5 h-3.5 text-purple-500" />
@@ -577,11 +607,11 @@ export function LeadsPage() {
               className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap ${
                 filterMode === 'won'
                   ? 'bg-emerald-600 text-white shadow-xs'
-                  : 'bg-white border border-slate-200/80 text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/80'
               }`}
             >
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-              <span>Won Deals ({countWon})</span>
+              <span>Won ({countWon})</span>
             </button>
           </div>
 
@@ -594,7 +624,7 @@ export function LeadsPage() {
                 placeholder="Search practice, doctor, city..."
                 value={search}
                 onChange={(e) => { setSearch(e.target.value); setVisibleCount(30); }}
-                className="w-full pl-8 pr-7 py-2 bg-white border border-slate-200/90 rounded-xl text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 transition-colors shadow-2xs font-medium"
+                className="w-full pl-8 pr-7 py-2 bg-white border border-slate-200/90 rounded-2xl text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 transition-colors shadow-2xs font-medium"
               />
               {search && (
                 <button
@@ -608,7 +638,7 @@ export function LeadsPage() {
 
             <button
               onClick={() => setShowFilters(!showFilters)}
-              className={`px-3 py-2 border rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all shadow-2xs ${
+              className={`px-3 py-2 border rounded-2xl text-xs font-bold flex items-center gap-1.5 transition-all shadow-2xs ${
                 showFilters || cityFilter !== 'All' || industryFilter !== 'All' || repFilter !== 'All'
                   ? 'bg-blue-50 border-blue-200 text-blue-700'
                   : 'bg-white border-slate-200/90 text-slate-600 hover:text-slate-900'
@@ -619,10 +649,10 @@ export function LeadsPage() {
             </button>
 
             {/* 3 View Modes */}
-            <div className="flex items-center bg-white border border-slate-200/90 rounded-xl p-0.5 shadow-2xs shrink-0">
+            <div className="flex items-center bg-white border border-slate-200/90 rounded-2xl p-0.5 shadow-2xs shrink-0">
               <button
                 onClick={() => setViewMode('cards')}
-                className={`p-2 rounded-lg text-xs transition-colors flex items-center gap-1 ${
+                className={`p-2 rounded-xl text-xs transition-colors flex items-center gap-1 ${
                   viewMode === 'cards' 
                     ? 'bg-slate-900 text-white font-bold shadow-xs' 
                     : 'text-slate-500 hover:text-slate-800'
@@ -634,7 +664,7 @@ export function LeadsPage() {
               </button>
               <button
                 onClick={() => setViewMode('table')}
-                className={`p-2 rounded-lg text-xs transition-colors flex items-center gap-1 ${
+                className={`p-2 rounded-xl text-xs transition-colors flex items-center gap-1 ${
                   viewMode === 'table' 
                     ? 'bg-slate-900 text-white font-bold shadow-xs' 
                     : 'text-slate-500 hover:text-slate-800'
@@ -646,7 +676,7 @@ export function LeadsPage() {
               </button>
               <button
                 onClick={() => setViewMode('board')}
-                className={`p-2 rounded-lg text-xs transition-colors flex items-center gap-1 ${
+                className={`p-2 rounded-xl text-xs transition-colors flex items-center gap-1 ${
                   viewMode === 'board' 
                     ? 'bg-slate-900 text-white font-bold shadow-xs' 
                     : 'text-slate-500 hover:text-slate-800'
@@ -662,13 +692,13 @@ export function LeadsPage() {
 
         {/* Expandable Refine Popover */}
         {showFilters && (
-          <div className="p-3.5 bg-white border border-slate-200/90 rounded-2xl flex flex-wrap items-center gap-2.5 text-xs shadow-sm animate-fade-in">
-            <span className="font-bold text-slate-500 uppercase text-[10px] tracking-wider">Refine:</span>
+          <div className="p-4 bg-white border border-slate-200/90 rounded-3xl flex flex-wrap items-center gap-3 text-xs shadow-sm animate-fade-in">
+            <span className="font-extrabold text-slate-500 uppercase text-[10px] tracking-wider">Refine Options:</span>
             
             <select
               value={cityFilter}
               onChange={(e) => { setCityFilter(e.target.value); setVisibleCount(30); }}
-              className="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 font-semibold focus:outline-none"
+              className="px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 font-bold focus:outline-none"
             >
               <option value="All">All Cities ({cities.length - 1})</option>
               {cities.filter(c => c !== 'All').map(c => (
@@ -679,7 +709,7 @@ export function LeadsPage() {
             <select
               value={industryFilter}
               onChange={(e) => { setIndustryFilter(e.target.value); setVisibleCount(30); }}
-              className="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 font-semibold focus:outline-none max-w-[220px] truncate"
+              className="px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 font-bold focus:outline-none max-w-[240px] truncate"
             >
               <option value="All">All Industries ({industries.length - 1})</option>
               {industries.filter(i => i !== 'All').map(i => (
@@ -690,7 +720,7 @@ export function LeadsPage() {
             <select
               value={repFilter}
               onChange={(e) => { setRepFilter(e.target.value); setVisibleCount(30); }}
-              className="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-blue-700 font-bold focus:outline-none capitalize"
+              className="px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-blue-700 font-bold focus:outline-none capitalize"
             >
               <option value="All">All Team Claims</option>
               {TEAM_MEMBERS.map(m => (
@@ -701,7 +731,7 @@ export function LeadsPage() {
             {(cityFilter !== 'All' || industryFilter !== 'All' || repFilter !== 'All') && (
               <button
                 onClick={() => { setCityFilter('All'); setIndustryFilter('All'); setRepFilter('All'); }}
-                className="text-xs text-blue-600 hover:underline font-bold ml-auto"
+                className="text-xs text-blue-600 hover:underline font-extrabold ml-auto"
               >
                 Reset filters
               </button>
@@ -710,27 +740,27 @@ export function LeadsPage() {
         )}
       </div>
 
-      {/* 3. VIEW MODE 1: PCL ERP INSPIRED 3XL CARDS GRID (DEFAULT) */}
+      {/* 4. VIEW MODE 1: PCL ERP INSPIRED 3XL CARDS GRID (DEFAULT) */}
       {viewMode === 'cards' && (
         <div className="space-y-4">
           {displayedLeads.length === 0 ? (
-            <div className="py-16 text-center space-y-3 bg-white/70 backdrop-blur-md border border-dashed border-slate-200 rounded-3xl p-8 max-w-lg mx-auto">
-              <Compass className="w-10 h-10 text-blue-500 mx-auto animate-pulse" />
-              <h3 className="text-base font-bold text-slate-900">No Prospects in this Segment</h3>
-              <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                No matching leads found for {industryFilter !== 'All' ? industryFilter : 'this criteria'} in {cityFilter !== 'All' ? cityFilter : 'your region'}.
+            <div className="py-20 text-center space-y-3 bg-white/80 backdrop-blur-md border border-dashed border-slate-200 rounded-3xl p-8 max-w-lg mx-auto shadow-2xs">
+              <Compass className="w-12 h-12 text-blue-500 mx-auto animate-pulse" />
+              <h3 className="text-lg font-black text-slate-900">No Prospects Found</h3>
+              <p className="text-xs text-slate-500 max-w-sm mx-auto leading-relaxed">
+                No matching leads found for {industryFilter !== 'All' ? industryFilter : 'this sector'} in {cityFilter !== 'All' ? cityFilter : 'your region'}.
                 Launch SMB Radar to discover verified commercial offices and law chambers in real-time.
               </p>
               <Link
                 to={`/radar?industry=${encodeURIComponent(industryFilter !== 'All' ? industryFilter : '')}&city=${encodeURIComponent(cityFilter !== 'All' ? cityFilter : '')}`}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow-xs transition-all"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold rounded-xl shadow-xs transition-all"
               >
                 <Compass className="w-4 h-4" />
                 <span>Launch SMB Radar Discovery</span>
               </Link>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
               {paginatedLeads.map((lead) => {
                 const hasWeb = Boolean(lead.website && lead.website.trim().length > 3);
                 const fromRadar = isRadarLead(lead);
@@ -741,21 +771,21 @@ export function LeadsPage() {
                   <div
                     key={lead.id}
                     onClick={() => openInspector(lead)}
-                    className="group bg-white rounded-3xl border border-slate-200/90 p-5 shadow-xs hover:border-blue-300 hover:shadow-md transition-all flex flex-col justify-between space-y-4 cursor-pointer relative"
+                    className="group relative bg-white/95 hover:bg-white backdrop-blur-2xl border border-slate-200/90 hover:border-blue-400/50 rounded-3xl p-6 shadow-xs hover:shadow-xl hover:shadow-blue-500/5 transition-all duration-300 flex flex-col justify-between space-y-4 cursor-pointer"
                   >
                     {/* Top Identity Block */}
-                    <div className="space-y-3">
-                      <div className="flex items-start justify-between gap-2.5">
-                        <div className="flex items-start gap-3 min-w-0">
-                          <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-100 border border-blue-200/80 text-blue-700 font-extrabold text-sm flex items-center justify-center shrink-0 shadow-2xs">
+                    <div className="space-y-3.5">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex items-start gap-3.5 min-w-0">
+                          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-100 border border-blue-200/80 text-blue-700 font-black text-base flex items-center justify-center shrink-0 shadow-2xs">
                             {(lead.company || 'P').charAt(0).toUpperCase()}
                           </div>
                           
                           <div className="min-w-0 flex-1">
-                            <h3 className="font-bold text-slate-900 text-sm leading-snug truncate group-hover:text-blue-600 transition-colors">
+                            <h3 className="font-black text-slate-900 text-base leading-snug truncate group-hover:text-blue-600 transition-colors">
                               {lead.company}
                             </h3>
-                            <p className="text-xs text-slate-500 truncate mt-0.5">
+                            <p className="text-xs text-slate-500 font-medium truncate mt-0.5">
                               {lead.city} · {lead.industry}
                             </p>
                           </div>
@@ -764,17 +794,17 @@ export function LeadsPage() {
                         {/* Status Badges */}
                         <div className="flex flex-col items-end gap-1 shrink-0">
                           {hasWeb ? (
-                            <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 text-slate-700 flex items-center gap-1 border border-slate-200">
+                            <span className="px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-700 flex items-center gap-1 border border-slate-200">
                               <Globe className="w-2.5 h-2.5 text-slate-500" /> Has Web
                             </span>
                           ) : (
-                            <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200/90 flex items-center gap-1">
+                            <span className="px-2.5 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-50 text-amber-800 border border-amber-200/90 flex items-center gap-1">
                               <Flame className="w-2.5 h-2.5 text-amber-500" /> Needs Web 🔥
                             </span>
                           )}
 
                           {fromRadar && (
-                            <span className="px-2 py-0.5 rounded-md text-[9px] font-extrabold bg-blue-50 text-blue-700 border border-blue-200 flex items-center gap-1">
+                            <span className="px-2 py-0.5 rounded-md text-[9px] font-black bg-blue-50 text-blue-700 border border-blue-200 flex items-center gap-1">
                               <Compass className="w-2.5 h-2.5" /> Radar Verified
                             </span>
                           )}
@@ -782,26 +812,26 @@ export function LeadsPage() {
                       </div>
 
                       {/* Middle Details Grid */}
-                      <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100 text-xs">
-                        <div className="p-2 rounded-xl bg-slate-50/70 border border-slate-100">
+                      <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100 text-xs">
+                        <div className="p-2.5 rounded-2xl bg-slate-50/80 border border-slate-100">
                           <span className="text-[9px] uppercase font-bold text-slate-400 block tracking-wider">Decision Maker</span>
                           <span className="font-bold text-slate-800 truncate block mt-0.5">
                             {lead.contactPerson || 'Decision Maker'}
                           </span>
                         </div>
 
-                        <div className="p-2 rounded-xl bg-slate-50/70 border border-slate-100">
+                        <div className="p-2.5 rounded-2xl bg-slate-50/80 border border-slate-100">
                           <span className="text-[9px] uppercase font-bold text-slate-400 block tracking-wider">Target Retainer</span>
-                          <span className="font-extrabold text-slate-900 font-numeric block mt-0.5">
+                          <span className="font-black text-slate-900 font-numeric block mt-0.5">
                             ₹{(lead.value || 10000).toLocaleString('en-IN')}
                           </span>
                         </div>
                       </div>
 
                       {/* Pitch Angle Hook Card */}
-                      <div className="p-2.5 rounded-xl bg-blue-50/40 border border-blue-100 text-xs text-slate-700 space-y-0.5">
+                      <div className="p-3.5 rounded-2xl bg-blue-50/40 border border-blue-100/80 text-xs text-slate-700 space-y-1">
                         <span className="text-[9px] uppercase font-black text-blue-600 tracking-wider block">Pitch Angle</span>
-                        <p className="font-medium italic line-clamp-2 text-slate-600 text-[11px]">
+                        <p className="font-medium italic line-clamp-2 text-slate-600 text-[11px] leading-relaxed">
                           "{lead.nextFollowUp || 'Pitch High-Converting Appointment & Web Presence'}"
                         </p>
                       </div>
@@ -811,7 +841,7 @@ export function LeadsPage() {
                         <select
                           value={lead.stage}
                           onChange={(e) => updateLeadStage(lead.id, e.target.value as LeadStage)}
-                          className={`px-2.5 py-1 rounded-xl text-[11px] font-bold border focus:outline-none cursor-pointer ${STAGE_STYLES[lead.stage] || 'bg-slate-50 text-slate-700'}`}
+                          className={`px-3 py-1 rounded-xl text-[11px] font-bold border focus:outline-none cursor-pointer ${STAGE_STYLES[lead.stage] || 'bg-slate-50 text-slate-700'}`}
                         >
                           {STAGES.map(s => (
                             <option key={s} value={s}>{s}</option>
@@ -820,7 +850,7 @@ export function LeadsPage() {
 
                         <span className={`text-[11px] font-bold capitalize ${
                           isClaimedByMe 
-                            ? 'text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-200' 
+                            ? 'text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-md border border-indigo-200' 
                             : 'text-slate-500'
                         }`}>
                           {isClaimedByMe ? 'Claimed by You' : `Claimed: ${lead.assignedTo || 'Unclaimed'}`}
@@ -829,10 +859,10 @@ export function LeadsPage() {
                     </div>
 
                     {/* Bottom Tactile Action Buttons (Call Now with Auto-Claim + WhatsApp) */}
-                    <div className="pt-2 border-t border-slate-100 flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
+                    <div className="pt-2 border-t border-slate-100 flex items-center gap-2.5" onClick={(e) => e.stopPropagation()}>
                       <button
                         onClick={() => handleInitiateCall(lead)}
-                        className="flex-1 py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 active:scale-98 text-white font-extrabold text-xs rounded-xl flex items-center justify-center gap-2 shadow-xs transition-all"
+                        className="flex-1 py-3 px-4 bg-emerald-600 hover:bg-emerald-700 active:scale-98 text-white font-black text-xs rounded-2xl flex items-center justify-center gap-2 shadow-xs transition-all"
                         title="Call Now (auto-claims lead & opens outcome sheet)"
                       >
                         <Phone className="w-4 h-4" />
@@ -841,7 +871,7 @@ export function LeadsPage() {
 
                       <button
                         onClick={() => handleInitiateWhatsApp(lead)}
-                        className="flex-1 py-2.5 px-3 bg-[#25D366] hover:bg-[#1EBE5D] active:scale-98 text-white font-extrabold text-xs rounded-xl flex items-center justify-center gap-2 shadow-xs transition-all"
+                        className="flex-1 py-3 px-4 bg-[#25D366] hover:bg-[#1EBE5D] active:scale-98 text-white font-black text-xs rounded-2xl flex items-center justify-center gap-2 shadow-xs transition-all"
                         title="WhatsApp Pitch (auto-claims lead & sends pitch)"
                       >
                         <MessageCircle className="w-4 h-4" />
@@ -856,10 +886,10 @@ export function LeadsPage() {
 
           {/* Load More Pagination */}
           {displayedLeads.length > visibleCount && (
-            <div className="text-center pt-4">
+            <div className="text-center pt-6">
               <button
                 onClick={() => setVisibleCount(prev => prev + 30)}
-                className="px-6 py-2.5 bg-white hover:bg-slate-50 border border-slate-200/90 rounded-2xl text-xs font-bold text-slate-700 shadow-2xs transition-colors"
+                className="px-8 py-3 bg-white hover:bg-slate-50 border border-slate-200/90 rounded-2xl text-xs font-black text-slate-700 shadow-2xs transition-colors"
               >
                 Load Next 30 Accounts (Showing {visibleCount} of {displayedLeads.length})
               </button>
@@ -868,22 +898,22 @@ export function LeadsPage() {
         </div>
       )}
 
-      {/* 4. VIEW MODE 2: HIGH-CLARITY TABLE VIEW */}
+      {/* 5. VIEW MODE 2: HIGH-CLARITY TABLE VIEW */}
       {viewMode === 'table' && (
         <div className="space-y-4">
           <div className="bg-white rounded-3xl border border-slate-200/90 shadow-2xs overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-slate-200/80 bg-slate-50/75 text-slate-500 font-bold uppercase text-[10px] tracking-wider">
-                    <th className="py-3 px-4 font-bold">Account / Practice</th>
-                    <th className="py-3 px-3 font-bold">Decision Maker</th>
-                    <th className="py-3 px-3 font-bold">Direct Phone</th>
-                    <th className="py-3 px-3 font-bold">Location</th>
-                    <th className="py-3 px-3 font-bold">Web Presence</th>
-                    <th className="py-3 px-3 font-bold">Stage</th>
-                    <th className="py-3 px-3 font-bold">Claimed Rep</th>
-                    <th className="py-3 px-4 text-right font-bold">1-Tap Outreach</th>
+                  <tr className="border-b border-slate-200/80 bg-slate-50/75 text-slate-500 font-black uppercase text-[10px] tracking-wider">
+                    <th className="py-3.5 px-5 font-black">Account / Practice</th>
+                    <th className="py-3.5 px-4 font-black">Decision Maker</th>
+                    <th className="py-3.5 px-4 font-black">Direct Phone</th>
+                    <th className="py-3.5 px-4 font-black">Location</th>
+                    <th className="py-3.5 px-4 font-black">Web Presence</th>
+                    <th className="py-3.5 px-4 font-black">Stage</th>
+                    <th className="py-3.5 px-4 font-black">Claimed Rep</th>
+                    <th className="py-3.5 px-5 text-right font-black">1-Tap Outreach</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
@@ -898,55 +928,55 @@ export function LeadsPage() {
                         className="hover:bg-slate-50/80 transition-colors group cursor-pointer"
                         onClick={() => openInspector(lead)}
                       >
-                        <td className="py-3.5 px-4">
-                          <span className="font-bold text-slate-900 group-hover:text-blue-600 transition-colors block truncate max-w-[220px]">
+                        <td className="py-4 px-5">
+                          <span className="font-black text-slate-900 group-hover:text-blue-600 transition-colors block truncate max-w-[220px]">
                             {lead.company}
                           </span>
-                          <span className="text-[11px] text-slate-400 block truncate max-w-[220px]">
+                          <span className="text-[11px] text-slate-400 font-medium block truncate max-w-[220px]">
                             {lead.industry}
                           </span>
                         </td>
 
-                        <td className="py-3.5 px-3 text-slate-700 font-medium">
-                          <span className="truncate block max-w-[140px] font-semibold">{lead.contactPerson || 'Decision Maker'}</span>
+                        <td className="py-4 px-4 text-slate-700 font-medium">
+                          <span className="truncate block max-w-[140px] font-bold">{lead.contactPerson || 'Decision Maker'}</span>
                         </td>
 
-                        <td className="py-3.5 px-3 font-semibold text-slate-800 whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
+                        <td className="py-4 px-4 font-bold text-slate-800 whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
                           <button 
                             onClick={() => handleInitiateCall(lead)}
-                            className="hover:text-emerald-700 flex items-center gap-1.5 text-slate-800 font-bold font-numeric"
+                            className="hover:text-emerald-700 flex items-center gap-1.5 text-slate-800 font-extrabold font-numeric"
                           >
                             <Phone className="w-3.5 h-3.5 text-emerald-600" />
                             {lead.phone}
                           </button>
                         </td>
 
-                        <td className="py-3.5 px-3 text-slate-600 whitespace-nowrap font-medium">
+                        <td className="py-4 px-4 text-slate-600 whitespace-nowrap font-medium">
                           {lead.city}
                         </td>
 
-                        <td className="py-3.5 px-3" onClick={(e) => e.stopPropagation()}>
+                        <td className="py-4 px-4" onClick={(e) => e.stopPropagation()}>
                           {hasWeb ? (
                             <a 
                               href={lead.website!.startsWith('http') ? lead.website : `https://${lead.website}`} 
                               target="_blank" 
                               rel="noreferrer"
-                              className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors"
                             >
                               <Globe className="w-3 h-3 text-slate-500" /> Web
                             </a>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-amber-50 text-amber-800 border border-amber-200">
                               <Flame className="w-3 h-3 text-amber-500" /> Needs Web 🔥
                             </span>
                           )}
                         </td>
 
-                        <td className="py-3.5 px-3" onClick={(e) => e.stopPropagation()}>
+                        <td className="py-4 px-4" onClick={(e) => e.stopPropagation()}>
                           <select
                             value={lead.stage}
                             onChange={(e) => updateLeadStage(lead.id, e.target.value as LeadStage)}
-                            className={`px-2.5 py-1 rounded-xl text-[11px] font-bold border focus:outline-none cursor-pointer ${STAGE_STYLES[lead.stage] || 'bg-slate-50 text-slate-700'}`}
+                            className={`px-3 py-1 rounded-xl text-[11px] font-bold border focus:outline-none cursor-pointer ${STAGE_STYLES[lead.stage] || 'bg-slate-50 text-slate-700'}`}
                           >
                             {STAGES.map(s => (
                               <option key={s} value={s}>{s}</option>
@@ -954,8 +984,8 @@ export function LeadsPage() {
                           </select>
                         </td>
 
-                        <td className="py-3.5 px-3" onClick={(e) => e.stopPropagation()}>
-                          <span className={`px-2.5 py-1 rounded-lg text-[11px] font-bold capitalize inline-block ${
+                        <td className="py-4 px-4" onClick={(e) => e.stopPropagation()}>
+                          <span className={`px-2.5 py-1 rounded-xl text-[11px] font-bold capitalize inline-block ${
                             isClaimedByMe 
                               ? 'bg-indigo-50 text-indigo-700 border border-indigo-200' 
                               : 'bg-slate-100 text-slate-700 border border-slate-200'
@@ -964,19 +994,19 @@ export function LeadsPage() {
                           </span>
                         </td>
 
-                        <td className="py-3.5 px-4 text-right" onClick={(e) => e.stopPropagation()}>
-                          <div className="inline-flex items-center gap-1.5">
+                        <td className="py-4 px-5 text-right" onClick={(e) => e.stopPropagation()}>
+                          <div className="inline-flex items-center gap-2">
                             <button
                               onClick={() => handleInitiateCall(lead)}
                               title="Direct Phone Call with Auto-Claim"
-                              className="p-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl transition-colors shadow-2xs font-bold"
+                              className="p-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl transition-colors shadow-2xs font-bold"
                             >
                               <Phone className="w-3.5 h-3.5" />
                             </button>
                             <button
                               onClick={() => handleInitiateWhatsApp(lead)}
                               title="Send WhatsApp Pitch with Auto-Claim"
-                              className="p-2 bg-[#25D366] hover:bg-[#1EBE5D] text-white rounded-xl transition-colors shadow-2xs font-bold"
+                              className="p-2.5 bg-[#25D366] hover:bg-[#1EBE5D] text-white rounded-xl transition-colors shadow-2xs font-bold"
                             >
                               <MessageCircle className="w-3.5 h-3.5" />
                             </button>
@@ -994,7 +1024,7 @@ export function LeadsPage() {
             <div className="text-center pt-2">
               <button
                 onClick={() => setVisibleCount(prev => prev + 30)}
-                className="px-6 py-2.5 bg-white hover:bg-slate-50 border border-slate-200/90 rounded-2xl text-xs font-bold text-slate-700 shadow-2xs transition-colors"
+                className="px-8 py-3 bg-white hover:bg-slate-50 border border-slate-200/90 rounded-2xl text-xs font-black text-slate-700 shadow-2xs transition-colors"
               >
                 Load Next 30 Accounts (Showing {visibleCount} of {displayedLeads.length})
               </button>
@@ -1003,9 +1033,9 @@ export function LeadsPage() {
         </div>
       )}
 
-      {/* 5. VIEW MODE 3: KANBAN PIPELINE BOARD */}
+      {/* 6. VIEW MODE 3: KANBAN PIPELINE BOARD */}
       {viewMode === 'board' && (
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-3.5 overflow-x-auto pb-4">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-4 overflow-x-auto pb-4">
           {[
             { stage: 'New' as LeadStage, label: 'New Leads', color: 'border-blue-400 bg-blue-50/40 text-blue-800' },
             { stage: 'Contacted' as LeadStage, label: 'Contacted', color: 'border-slate-300 bg-slate-50/50 text-slate-800' },
@@ -1017,22 +1047,22 @@ export function LeadsPage() {
             const columnValue = columnLeads.reduce((acc, l) => acc + (l.value || 10000), 0);
 
             return (
-              <div key={stage} className="bg-slate-100/70 rounded-3xl p-3 border border-slate-200/80 flex flex-col min-w-[240px]">
+              <div key={stage} className="bg-slate-100/70 rounded-3xl p-3.5 border border-slate-200/80 flex flex-col min-w-[250px]">
                 {/* Column Header */}
-                <div className={`p-3 rounded-2xl border ${color} mb-3 flex items-center justify-between`}>
+                <div className={`p-3.5 rounded-2xl border ${color} mb-3.5 flex items-center justify-between`}>
                   <div>
-                    <h3 className="font-extrabold text-xs uppercase tracking-wider">{label}</h3>
-                    <span className="text-[10px] opacity-75 font-numeric font-bold">₹{(columnValue / 100000).toFixed(1)}L</span>
+                    <h3 className="font-black text-xs uppercase tracking-wider">{label}</h3>
+                    <span className="text-[10px] opacity-80 font-numeric font-bold">₹{(columnValue / 100000).toFixed(1)}L</span>
                   </div>
-                  <span className="px-2 py-0.5 rounded-full text-xs font-extrabold bg-white/80 shadow-2xs">
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-white/90 shadow-2xs">
                     {columnLeads.length}
                   </span>
                 </div>
 
                 {/* Column Cards */}
-                <div className="space-y-2.5 flex-1 overflow-y-auto max-h-[600px] pr-0.5 no-scrollbar">
+                <div className="space-y-3 flex-1 overflow-y-auto max-h-[620px] pr-0.5 no-scrollbar">
                   {columnLeads.length === 0 ? (
-                    <div className="p-6 text-center text-[11px] text-slate-400 italic">
+                    <div className="p-8 text-center text-[11px] text-slate-400 font-medium italic">
                       No accounts in this stage
                     </div>
                   ) : (
@@ -1040,33 +1070,33 @@ export function LeadsPage() {
                       <div
                         key={lead.id}
                         onClick={() => openInspector(lead)}
-                        className="bg-white rounded-2xl p-3.5 border border-slate-200/90 shadow-2xs hover:shadow-xs hover:border-blue-300 transition-all cursor-pointer space-y-2.5"
+                        className="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-2xs hover:shadow-xs hover:border-blue-300 transition-all cursor-pointer space-y-3"
                       >
                         <div>
                           <h4 className="font-bold text-xs text-slate-900 leading-snug truncate">{lead.company}</h4>
-                          <p className="text-[10px] text-slate-500 truncate">{lead.city} · {lead.contactPerson}</p>
+                          <p className="text-[10px] text-slate-500 font-medium truncate mt-0.5">{lead.city} · {lead.contactPerson}</p>
                         </div>
 
-                        <div className="flex items-center justify-between text-[11px] pt-1 border-t border-slate-100">
-                          <span className="font-extrabold text-slate-900 font-numeric">₹{(lead.value || 10000).toLocaleString('en-IN')}</span>
+                        <div className="flex items-center justify-between text-[11px] pt-1.5 border-t border-slate-100">
+                          <span className="font-black text-slate-900 font-numeric">₹{(lead.value || 10000).toLocaleString('en-IN')}</span>
                           {!lead.website ? (
-                            <span className="text-[9px] font-bold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded">Needs Web 🔥</span>
+                            <span className="text-[9px] font-black text-amber-700 bg-amber-50 px-2 py-0.5 rounded">Needs Web 🔥</span>
                           ) : (
-                            <span className="text-[9px] font-bold text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded">Has Web</span>
+                            <span className="text-[9px] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded">Has Web</span>
                           )}
                         </div>
 
                         {/* Quick Action footer */}
-                        <div className="flex items-center gap-1.5 pt-1" onClick={(e) => e.stopPropagation()}>
+                        <div className="flex items-center gap-2 pt-1" onClick={(e) => e.stopPropagation()}>
                           <button
                             onClick={() => handleInitiateCall(lead)}
-                            className="flex-1 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-[10px] font-bold flex items-center justify-center gap-1 transition-colors"
+                            className="flex-1 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-[10px] font-black flex items-center justify-center gap-1 transition-colors"
                           >
                             <Phone className="w-3 h-3" /> Call
                           </button>
                           <button
                             onClick={() => handleInitiateWhatsApp(lead)}
-                            className="flex-1 py-1.5 bg-[#25D366] hover:bg-[#1EBE5D] text-white rounded-xl text-[10px] font-bold flex items-center justify-center gap-1 transition-colors"
+                            className="flex-1 py-2 bg-[#25D366] hover:bg-[#1EBE5D] text-white rounded-xl text-[10px] font-black flex items-center justify-center gap-1 transition-colors"
                           >
                             <MessageCircle className="w-3 h-3" /> WhatsApp
                           </button>
@@ -1081,7 +1111,7 @@ export function LeadsPage() {
         </div>
       )}
 
-      {/* 6. FAST 1-TAP CALL OUTCOME LOGGER MODAL / BOTTOM SHEET */}
+      {/* 7. FAST 1-TAP CALL OUTCOME LOGGER MODAL / BOTTOM SHEET */}
       <Dialog.Root open={callModalOpen} onOpenChange={setCallModalOpen}>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 animate-fade-in" />
@@ -1092,9 +1122,9 @@ export function LeadsPage() {
                 <div className="flex items-start justify-between border-b border-slate-100 pb-3">
                   <div>
                     <span className="text-[10px] font-black uppercase tracking-widest text-emerald-600">
-                      CALL LOGGED · CLAIMED TO {currentUser?.name || 'YOU'}
+                      CALL INITIATED · CLAIMED BY {currentUser?.name || 'YOU'}
                     </span>
-                    <h2 className="text-lg font-extrabold text-slate-900 mt-0.5">
+                    <h2 className="text-lg font-black text-slate-900 mt-0.5">
                       {activeCallLead.company}
                     </h2>
                     <p className="text-xs text-slate-500 font-medium">
@@ -1108,15 +1138,15 @@ export function LeadsPage() {
 
                 {/* 1-Tap Outcome Select Buttons */}
                 <div className="space-y-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                  <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 block">
                     Select Call Result (1-Tap):
                   </span>
                   
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-2 gap-2.5">
                     <button
                       type="button"
                       onClick={() => setSelectedOutcome('interested')}
-                      className={`p-3 rounded-2xl border text-left flex items-start gap-2.5 transition-all ${
+                      className={`p-3.5 rounded-2xl border text-left flex items-start gap-3 transition-all ${
                         selectedOutcome === 'interested'
                           ? 'bg-purple-50 border-purple-400 text-purple-950 ring-2 ring-purple-500/20 shadow-xs'
                           : 'bg-white border-slate-200 hover:bg-slate-50 text-slate-700'
@@ -1124,15 +1154,15 @@ export function LeadsPage() {
                     >
                       <Sparkles className="w-4 h-4 text-purple-600 shrink-0 mt-0.5" />
                       <div>
-                        <span className="font-extrabold text-xs block">Interested!</span>
-                        <span className="text-[10px] text-slate-500 block">Move to Meeting Scheduled</span>
+                        <span className="font-black text-xs block">Interested!</span>
+                        <span className="text-[10px] text-slate-500 font-medium block">Book demo / meeting</span>
                       </div>
                     </button>
 
                     <button
                       type="button"
                       onClick={() => setSelectedOutcome('callback')}
-                      className={`p-3 rounded-2xl border text-left flex items-start gap-2.5 transition-all ${
+                      className={`p-3.5 rounded-2xl border text-left flex items-start gap-3 transition-all ${
                         selectedOutcome === 'callback'
                           ? 'bg-amber-50 border-amber-400 text-amber-950 ring-2 ring-amber-500/20 shadow-xs'
                           : 'bg-white border-slate-200 hover:bg-slate-50 text-slate-700'
@@ -1140,15 +1170,15 @@ export function LeadsPage() {
                     >
                       <Clock className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                       <div>
-                        <span className="font-extrabold text-xs block">Call Back Later</span>
-                        <span className="text-[10px] text-slate-500 block">Prospect requested callback</span>
+                        <span className="font-black text-xs block">Call Back Later</span>
+                        <span className="text-[10px] text-slate-500 font-medium block">Requested callback</span>
                       </div>
                     </button>
 
                     <button
                       type="button"
                       onClick={() => setSelectedOutcome('no-answer')}
-                      className={`p-3 rounded-2xl border text-left flex items-start gap-2.5 transition-all ${
+                      className={`p-3.5 rounded-2xl border text-left flex items-start gap-3 transition-all ${
                         selectedOutcome === 'no-answer'
                           ? 'bg-slate-100 border-slate-400 text-slate-950 ring-2 ring-slate-400/20 shadow-xs'
                           : 'bg-white border-slate-200 hover:bg-slate-50 text-slate-700'
@@ -1156,15 +1186,15 @@ export function LeadsPage() {
                     >
                       <PhoneMissed className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
                       <div>
-                        <span className="font-extrabold text-xs block">No Answer</span>
-                        <span className="text-[10px] text-slate-500 block">Ringing / Busy / Switched off</span>
+                        <span className="font-black text-xs block">No Answer</span>
+                        <span className="text-[10px] text-slate-500 font-medium block">Ringing / Busy / Switched off</span>
                       </div>
                     </button>
 
                     <button
                       type="button"
                       onClick={() => setSelectedOutcome('rejected')}
-                      className={`p-3 rounded-2xl border text-left flex items-start gap-2.5 transition-all ${
+                      className={`p-3.5 rounded-2xl border text-left flex items-start gap-3 transition-all ${
                         selectedOutcome === 'rejected'
                           ? 'bg-rose-50 border-rose-400 text-rose-950 ring-2 ring-rose-500/20 shadow-xs'
                           : 'bg-white border-slate-200 hover:bg-slate-50 text-slate-700'
@@ -1172,8 +1202,8 @@ export function LeadsPage() {
                     >
                       <PhoneOff className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
                       <div>
-                        <span className="font-extrabold text-xs block">Rejected</span>
-                        <span className="text-[10px] text-slate-500 block">Not interested / Close to Lost</span>
+                        <span className="font-black text-xs block">Rejected</span>
+                        <span className="text-[10px] text-slate-500 font-medium block">Not interested / Close to Lost</span>
                       </div>
                     </button>
                   </div>
@@ -1181,7 +1211,7 @@ export function LeadsPage() {
 
                 {/* Optional Note Field */}
                 <div className="space-y-1.5 pt-1">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                  <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 block">
                     Quick Call Note (Optional):
                   </span>
                   <input
@@ -1189,7 +1219,7 @@ export function LeadsPage() {
                     placeholder="e.g. Discussed advocate showcase portal, wants quote on WhatsApp"
                     value={callNote}
                     onChange={(e) => setCallNote(e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 text-xs focus:outline-none focus:border-blue-500 font-medium"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 text-xs focus:outline-none focus:border-blue-500 font-medium"
                   />
                 </div>
 
@@ -1198,12 +1228,12 @@ export function LeadsPage() {
                   <button
                     onClick={handleSaveCallOutcome}
                     disabled={isSavingOutcome}
-                    className="w-full py-3 bg-slate-900 hover:bg-slate-800 active:scale-98 text-white font-extrabold text-xs rounded-xl flex items-center justify-center gap-2 shadow-xs transition-all"
+                    className="w-full py-3.5 bg-slate-900 hover:bg-slate-800 active:scale-98 text-white font-black text-xs rounded-2xl flex items-center justify-center gap-2 shadow-xs transition-all"
                   >
                     {outcomeSavedSuccess ? (
                       <>
                         <Check className="w-4 h-4 text-emerald-400" />
-                        <span>Outcome Saved & Synced!</span>
+                        <span>Outcome Saved & Synced to Cloud!</span>
                       </>
                     ) : (
                       <>
@@ -1219,7 +1249,7 @@ export function LeadsPage() {
         </Dialog.Portal>
       </Dialog.Root>
 
-      {/* 7. QUICK PROSPECT INSPECTOR & NOTES MODAL */}
+      {/* 8. QUICK PROSPECT INSPECTOR & NOTES MODAL */}
       <Dialog.Root open={Boolean(detailLead)} onOpenChange={(open) => !open && setDetailLead(null)}>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 animate-fade-in" />
@@ -1228,8 +1258,8 @@ export function LeadsPage() {
               <div className="space-y-4 text-xs">
                 <div className="flex items-start justify-between border-b border-slate-100 pb-3">
                   <div>
-                    <h2 className="text-base font-extrabold text-slate-900">{detailLead.company}</h2>
-                    <p className="text-slate-500 mt-0.5">{detailLead.city} · {detailLead.industry}</p>
+                    <h2 className="text-base font-black text-slate-900">{detailLead.company}</h2>
+                    <p className="text-slate-500 font-medium mt-0.5">{detailLead.city} · {detailLead.industry}</p>
                   </div>
                   <Dialog.Close className="p-1 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100">
                     <X className="w-5 h-5" />
@@ -1237,20 +1267,20 @@ export function LeadsPage() {
                 </div>
 
                 <div className="grid grid-cols-2 gap-3 py-1">
-                  <div className="p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                  <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
                     <span className="text-[10px] uppercase font-bold text-slate-400 block mb-1">Decision Maker</span>
                     <span className="font-bold text-slate-900 text-sm">{detailLead.contactPerson || 'Decision Maker'}</span>
                   </div>
-                  <div className="p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                  <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
                     <span className="text-[10px] uppercase font-bold text-slate-400 block mb-1">Target Retainer</span>
-                    <span className="font-extrabold text-slate-900 text-sm font-numeric">₹{(detailLead.value || 10000).toLocaleString('en-IN')}</span>
+                    <span className="font-black text-slate-900 text-sm font-numeric">₹{(detailLead.value || 10000).toLocaleString('en-IN')}</span>
                   </div>
                 </div>
 
                 {/* Inline Call Notes & Follow-up */}
                 <div className="space-y-2 pt-1 border-t border-slate-100">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] uppercase font-bold text-slate-400 block">Call Notes & Log</span>
+                    <span className="text-[10px] uppercase font-black text-slate-400 block">Call Notes & Log</span>
                     {inspectorSaved && <span className="text-emerald-600 font-bold text-[11px] flex items-center gap-1"><Check className="w-3 h-3" /> Saved</span>}
                   </div>
                   <textarea
@@ -1266,7 +1296,7 @@ export function LeadsPage() {
                       placeholder="Follow-up hook (e.g. Call Friday at 4 PM for Demo)"
                       value={inspectorFollowUp}
                       onChange={(e) => setInspectorFollowUp(e.target.value)}
-                      className="flex-1 p-2 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-800"
+                      className="flex-1 p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-800 font-medium"
                     />
                     <button
                       onClick={handleSaveInspector}
@@ -1278,10 +1308,10 @@ export function LeadsPage() {
                 </div>
 
                 {/* Account Details & Settings */}
-                <div className="space-y-2 pt-2 border-t border-slate-100">
+                <div className="space-y-2.5 pt-2 border-t border-slate-100">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-slate-700">Phone:</span>
-                    <span className="font-extrabold text-slate-900 text-xs font-numeric">{detailLead.phone}</span>
+                    <span className="font-black text-slate-900 text-xs font-numeric">{detailLead.phone}</span>
                   </div>
 
                   <div className="flex items-center justify-between">
@@ -1320,14 +1350,14 @@ export function LeadsPage() {
                 </div>
 
                 {/* Outreach Action Triggers */}
-                <div className="pt-3 border-t border-slate-100 flex gap-2">
+                <div className="pt-3 border-t border-slate-100 flex gap-2.5">
                   <button
                     onClick={() => {
                       const tgt = detailLead;
                       setDetailLead(null);
                       handleInitiateCall(tgt);
                     }}
-                    className="flex-1 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold rounded-2xl text-center flex items-center justify-center gap-1.5 transition-colors shadow-xs"
+                    className="flex-1 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-2xl text-center flex items-center justify-center gap-1.5 transition-colors shadow-xs"
                   >
                     <Phone className="w-4 h-4" /> Call Now
                   </button>
@@ -1338,7 +1368,7 @@ export function LeadsPage() {
                       setDetailLead(null);
                       handleInitiateWhatsApp(tgt);
                     }}
-                    className="flex-1 py-3 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-extrabold rounded-2xl text-center flex items-center justify-center gap-1.5 transition-colors shadow-xs"
+                    className="flex-1 py-3 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-black rounded-2xl text-center flex items-center justify-center gap-1.5 transition-colors shadow-xs"
                   >
                     <MessageCircle className="w-4 h-4" /> WhatsApp
                   </button>
@@ -1359,13 +1389,13 @@ export function LeadsPage() {
         </Dialog.Portal>
       </Dialog.Root>
 
-      {/* 8. MANUAL ADD PROSPECT MODAL */}
+      {/* 9. MANUAL ADD PROSPECT MODAL */}
       <Dialog.Root open={openAddModal} onOpenChange={setOpenAddModal}>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 animate-fade-in" />
           <Dialog.Content className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white rounded-3xl p-6 w-[92vw] max-w-lg shadow-2xl z-50 border border-slate-200 animate-scale-in">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
-              <Dialog.Title className="text-base font-extrabold text-slate-900 flex items-center gap-2">
+              <Dialog.Title className="text-base font-black text-slate-900 flex items-center gap-2">
                 <Plus className="w-4 h-4 text-blue-600" /> New Commercial Prospect
               </Dialog.Title>
               <Dialog.Close className="p-1 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100">
@@ -1373,7 +1403,7 @@ export function LeadsPage() {
               </Dialog.Close>
             </div>
 
-            <form onSubmit={handleCreateLead} className="space-y-3 text-xs">
+            <form onSubmit={handleCreateLead} className="space-y-3.5 text-xs">
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">Company / Practice Name</label>
                 <input
@@ -1382,11 +1412,11 @@ export function LeadsPage() {
                   placeholder="e.g. Bangalore Juris Advocates & Partners"
                   value={newLeadForm.company}
                   onChange={(e) => setNewLeadForm({ ...newLeadForm, company: e.target.value })}
-                  className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none font-medium text-slate-900"
+                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none font-medium text-slate-900"
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-2 gap-2.5">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">Decision Maker</label>
                   <input
@@ -1394,7 +1424,7 @@ export function LeadsPage() {
                     placeholder="e.g. Adv. Rajesh Iyer"
                     value={newLeadForm.contactPerson}
                     onChange={(e) => setNewLeadForm({ ...newLeadForm, contactPerson: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none font-medium text-slate-900"
+                    className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none font-medium text-slate-900"
                   />
                 </div>
                 <div>
@@ -1405,12 +1435,12 @@ export function LeadsPage() {
                     placeholder="+91 98765 43210"
                     value={newLeadForm.phone}
                     onChange={(e) => setNewLeadForm({ ...newLeadForm, phone: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none font-medium text-slate-900"
+                    className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none font-medium text-slate-900"
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-2 gap-2.5">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">City / Location</label>
                   <input
@@ -1418,7 +1448,7 @@ export function LeadsPage() {
                     placeholder="Bangalore, Mumbai..."
                     value={newLeadForm.city}
                     onChange={(e) => setNewLeadForm({ ...newLeadForm, city: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none font-medium text-slate-900"
+                    className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none font-medium text-slate-900"
                   />
                 </div>
                 <div>
@@ -1426,7 +1456,7 @@ export function LeadsPage() {
                   <select
                     value={newLeadForm.industry}
                     onChange={(e) => setNewLeadForm({ ...newLeadForm, industry: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none font-medium text-slate-900"
+                    className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none font-medium text-slate-900"
                   >
                     <option value="Legal & Law Chambers">Legal & Law Chambers</option>
                     <option value="Dental & Medical Clinics">Dental & Medical Clinics</option>
@@ -1447,11 +1477,11 @@ export function LeadsPage() {
                   placeholder="https://example.com (or leave empty)"
                   value={newLeadForm.website}
                   onChange={(e) => setNewLeadForm({ ...newLeadForm, website: e.target.value })}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none font-medium text-slate-900"
+                  className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none font-medium text-slate-900"
                 />
               </div>
 
-              <div className="pt-2 flex gap-2">
+              <div className="pt-2 flex gap-2.5">
                 <button
                   type="button"
                   onClick={() => setOpenAddModal(false)}
