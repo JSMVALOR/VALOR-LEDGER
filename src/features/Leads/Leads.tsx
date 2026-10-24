@@ -373,50 +373,46 @@ export function LeadsPage() {
   };
 
   return (
-    <div className="space-y-6 max-w-[1700px] mx-auto w-full pb-24 md:pb-12 font-sans">
+    <div className="space-y-5 max-w-[1700px] mx-auto w-full pb-24 md:pb-12 font-sans">
       
-      {/* 1. PCL ERP ELEVATED FROSTED MASTER BANNER (CLEAN & PERFECTLY ALIGNED) */}
-      <div className="relative overflow-hidden rounded-3xl bg-white/95 backdrop-blur-2xl border border-slate-200/90 p-6 sm:p-7 lg:p-8 shadow-sm">
-        {/* Subtle ambient gradient corner glows */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl pointer-events-none -mr-24 -mt-24" />
-        <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-indigo-500/5 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-6">
+      {/* 1. PCL ERP ELEVATED FROSTED MASTER BANNER (CLEAN & MINIMAL) */}
+      <div className="relative overflow-hidden rounded-3xl bg-white/95 backdrop-blur-2xl border border-slate-200/90 p-6 sm:p-7 shadow-sm">
+        <div className="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-5">
           
           {/* Left Title & Breadcrumbs */}
-          <div className="flex items-start sm:items-center gap-5 min-w-0">
-            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-blue-50 border border-blue-200/80 text-blue-600 flex items-center justify-center shrink-0 shadow-xs">
-              <Building2 className="w-7 h-7 sm:w-8 sm:h-8 text-blue-600" />
+          <div className="flex items-center gap-4 min-w-0">
+            <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-blue-50 border border-blue-200/80 text-blue-600 flex items-center justify-center shrink-0 shadow-xs">
+              <Building2 className="w-7 h-7 text-blue-600" />
             </div>
             
-            <div className="space-y-1.5 min-w-0">
+            <div className="space-y-1 min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[11px] font-black uppercase tracking-widest">
+                <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-slate-400">
                   <span className="text-blue-600">PROSPECT REGISTRY</span>
-                  <ChevronRight className="w-3 h-3 text-slate-300 shrink-0" />
-                  <span className="text-slate-400">COMMERCIAL PIPELINE</span>
+                  <span>/</span>
+                  <span>COMMERCIAL PIPELINE</span>
                 </nav>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-50 border border-emerald-200 text-emerald-700">
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 border border-emerald-200 text-emerald-700">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  Direct Radar Sync Live
+                  Live Sync · ₹{(totalPipelineValue / 100000).toFixed(1)}L Pipeline
                 </span>
               </div>
 
               <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight leading-tight">
-                Active Commercial Outreach
+                Commercial Leads
               </h1>
               
-              <p className="text-xs sm:text-sm text-slate-500 font-medium max-w-2xl leading-relaxed">
-                Tap <b>Call Now</b> to auto-claim any prospect, initiate the dialer, and log results with 1 tap. Deeply synchronized with SMB Radar.
+              <p className="text-xs sm:text-sm text-slate-500 font-medium max-w-xl leading-relaxed">
+                Tap <b>Call Now</b> to auto-claim and launch the dialer. All outcomes sync live to Supabase.
               </p>
             </div>
           </div>
 
-          {/* Right Action Cluster: Single Aligned Harmonious Row */}
-          <div className="flex items-center gap-2.5 flex-wrap sm:flex-nowrap justify-start xl:justify-end shrink-0 pt-2 xl:pt-0">
+          {/* Right Action Cluster: Clean Single Row */}
+          <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap justify-start xl:justify-end shrink-0">
             <button
               onClick={() => setOpenAddModal(true)}
-              className="px-4 py-2.5 bg-slate-900 hover:bg-slate-800 active:scale-98 text-white text-xs font-extrabold rounded-xl flex items-center gap-2 shadow-xs transition-all"
+              className="px-4 py-2.5 bg-slate-900 hover:bg-slate-800 active:scale-98 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-xs transition-all"
             >
               <Plus className="w-4 h-4" />
               <span>Add Lead</span>
@@ -424,106 +420,35 @@ export function LeadsPage() {
 
             <Link
               to={`/radar?industry=${encodeURIComponent(industryFilter !== 'All' ? industryFilter : '')}&city=${encodeURIComponent(cityFilter !== 'All' ? cityFilter : '')}`}
-              className="px-4 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 active:scale-98 text-white text-xs font-extrabold rounded-xl flex items-center gap-2 shadow-xs transition-all"
+              className="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 active:scale-98 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-xs transition-all"
               title="Launch SMB Radar for targeted discovery"
             >
               <Compass className="w-4 h-4" />
-              <span>Launch SMB Radar</span>
-              <span className="text-[9px] bg-white/20 px-1.5 py-0.5 rounded-md uppercase tracking-wider font-extrabold">Discovery</span>
+              <span>Launch Radar</span>
             </Link>
 
             <button
               onClick={handleRefresh}
               disabled={isRefreshing || isLoadingCloud}
-              className="px-3.5 py-2.5 bg-white hover:bg-slate-50 active:scale-98 border border-slate-200/90 text-slate-700 text-xs font-bold rounded-xl flex items-center gap-1.5 transition-all shadow-2xs"
-              title="Sync latest from Supabase PostgreSQL"
+              className="p-2.5 bg-white hover:bg-slate-50 active:scale-98 border border-slate-200/90 text-slate-600 text-xs font-bold rounded-xl transition-all shadow-2xs"
+              title="Sync latest from Supabase"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing || isLoadingCloud ? 'animate-spin text-blue-600' : 'text-slate-400'}`} />
-              <span className="hidden sm:inline">Sync Cloud</span>
+              <RefreshCw className={`w-4 h-4 ${isRefreshing || isLoadingCloud ? 'animate-spin text-blue-600' : ''}`} />
             </button>
 
             <button
               onClick={handleExportCSV}
-              className="px-3.5 py-2.5 bg-white hover:bg-slate-50 active:scale-98 border border-slate-200/90 text-slate-700 text-xs font-bold rounded-xl flex items-center gap-1.5 transition-all shadow-2xs"
+              className="p-2.5 bg-white hover:bg-slate-50 active:scale-98 border border-slate-200/90 text-slate-600 text-xs font-bold rounded-xl transition-all shadow-2xs"
               title="Export filtered leads to CSV"
             >
-              <Download className="w-3.5 h-3.5 text-slate-400" />
-              <span className="hidden sm:inline">Export</span>
+              <Download className="w-4 h-4" />
             </button>
           </div>
 
         </div>
       </div>
 
-      {/* 2. DEDICATED PCL ERP STATS GRID (BREATHABLE, STANDALONE ROW) */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 w-full">
-        {/* Total Pipeline */}
-        <div className="bg-white/95 backdrop-blur-xl border border-slate-200/90 rounded-3xl p-5 sm:p-6 flex flex-col justify-between shadow-2xs hover:shadow-xs transition-all">
-          <span className="text-[11px] font-black uppercase tracking-widest text-slate-400">Total Pipeline Value</span>
-          <span className="text-3xl font-black text-slate-900 mt-2 font-numeric">
-            ₹{(totalPipelineValue / 100000).toFixed(1)}L
-          </span>
-          <span className="text-[11px] text-slate-500 font-medium mt-1">
-            {leads.length} commercial accounts indexed
-          </span>
-        </div>
-
-        {/* Needs Website */}
-        <div className="bg-white/95 backdrop-blur-xl border border-amber-200/80 rounded-3xl p-5 sm:p-6 flex flex-col justify-between shadow-2xs hover:shadow-xs transition-all">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-black uppercase tracking-widest text-amber-700 flex items-center gap-1.5">
-              <Flame className="w-3.5 h-3.5 text-amber-500" /> Needs Website
-            </span>
-            <span className="text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">
-              🔥 ₹10K Targets
-            </span>
-          </div>
-          <span className="text-3xl font-black text-amber-900 mt-2 font-numeric">
-            {countNoWebsite}
-          </span>
-          <span className="text-[11px] text-amber-700/90 font-medium mt-1">
-            Offices & chambers without website
-          </span>
-        </div>
-
-        {/* Radar Fresh */}
-        <div className="bg-white/95 backdrop-blur-xl border border-blue-200/80 rounded-3xl p-5 sm:p-6 flex flex-col justify-between shadow-2xs hover:shadow-xs transition-all">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-black uppercase tracking-widest text-blue-700 flex items-center gap-1.5">
-              <Compass className="w-3.5 h-3.5 text-blue-500" /> Radar Fresh
-            </span>
-            <span className="text-[10px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-md border border-blue-200">
-              ⚡ Verified
-            </span>
-          </div>
-          <span className="text-3xl font-black text-blue-900 mt-2 font-numeric">
-            {countRadarFresh}
-          </span>
-          <span className="text-[11px] text-blue-700/90 font-medium mt-1">
-            Ready for initial call wave
-          </span>
-        </div>
-
-        {/* Demos & Won */}
-        <div className="bg-white/95 backdrop-blur-xl border border-emerald-200/80 rounded-3xl p-5 sm:p-6 flex flex-col justify-between shadow-2xs hover:shadow-xs transition-all">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-black uppercase tracking-widest text-emerald-700 flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" /> Demos & Won
-            </span>
-            <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
-              🏆 Closed
-            </span>
-          </div>
-          <span className="text-3xl font-black text-emerald-900 mt-2 font-numeric">
-            {countMeetings + countWon}
-          </span>
-          <span className="text-[11px] text-emerald-700/90 font-medium mt-1">
-            {countWon} won deals · {countMeetings} active meetings
-          </span>
-        </div>
-      </div>
-
-      {/* 3. TOOLBAR WITH FROSTED CAPSULE TABS & VIEW SWITCHER */}
+      {/* 2. TOOLBAR WITH FROSTED CAPSULE TABS & VIEW SWITCHER (ZERO REDUNDANT STATS) */}
       <div className="space-y-3">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           
@@ -542,76 +467,70 @@ export function LeadsPage() {
 
             <button
               onClick={() => { setFilterMode('radar-fresh'); setVisibleCount(30); }}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap ${
+              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
                 filterMode === 'radar-fresh'
                   ? 'bg-blue-600 text-white shadow-xs'
                   : 'text-blue-700 hover:bg-blue-50/80'
               }`}
             >
-              <Compass className="w-3.5 h-3.5" />
-              <span>Radar Fresh ({countRadarFresh})</span>
+              Radar Fresh ({countRadarFresh})
             </button>
 
             <button
               onClick={() => { setFilterMode('no-website'); setVisibleCount(30); }}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap ${
+              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
                 filterMode === 'no-website'
                   ? 'bg-amber-600 text-white shadow-xs'
                   : 'text-amber-800 hover:bg-amber-50/80'
               }`}
             >
-              <Flame className="w-3.5 h-3.5 text-amber-500" />
-              <span>Needs Web ({countNoWebsite})</span>
+              Needs Web ({countNoWebsite})
             </button>
 
             <button
               onClick={() => { setFilterMode('has-website'); setVisibleCount(30); }}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap ${
+              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
                 filterMode === 'has-website'
                   ? 'bg-slate-900 text-white shadow-xs'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-white/80'
               }`}
             >
-              <Globe className="w-3.5 h-3.5 text-slate-400" />
-              <span>Has Web ({countHasWebsite})</span>
+              Has Web ({countHasWebsite})
             </button>
 
             {currentUser && (
               <button
                 onClick={() => { setFilterMode('my-leads'); setVisibleCount(30); }}
-                className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap ${
+                className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
                   filterMode === 'my-leads'
                     ? 'bg-indigo-600 text-white shadow-xs'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-white/80'
                 }`}
               >
-                <User className="w-3.5 h-3.5 text-indigo-500" />
-                <span>My Claims ({countMyLeads})</span>
+                My Claims ({countMyLeads})
               </button>
             )}
 
             <button
               onClick={() => { setFilterMode('meetings'); setVisibleCount(30); }}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap ${
+              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
                 filterMode === 'meetings'
                   ? 'bg-purple-600 text-white shadow-xs'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-white/80'
               }`}
             >
-              <Calendar className="w-3.5 h-3.5 text-purple-500" />
-              <span>Demos ({countMeetings})</span>
+              Demos ({countMeetings})
             </button>
 
             <button
               onClick={() => { setFilterMode('won'); setVisibleCount(30); }}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 whitespace-nowrap ${
+              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
                 filterMode === 'won'
                   ? 'bg-emerald-600 text-white shadow-xs'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-white/80'
               }`}
             >
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-              <span>Won ({countWon})</span>
+              Won ({countWon})
             </button>
           </div>
 
@@ -657,7 +576,7 @@ export function LeadsPage() {
                     ? 'bg-slate-900 text-white font-bold shadow-xs' 
                     : 'text-slate-500 hover:text-slate-800'
                 }`}
-                title="Cards view (PCL ERP 3XL cards)"
+                title="Cards view"
               >
                 <LayoutGrid className="w-3.5 h-3.5" />
                 <span className="hidden md:inline text-[11px] font-bold">Cards</span>
@@ -669,7 +588,7 @@ export function LeadsPage() {
                     ? 'bg-slate-900 text-white font-bold shadow-xs' 
                     : 'text-slate-500 hover:text-slate-800'
                 }`}
-                title="High-density table view"
+                title="Table view"
               >
                 <List className="w-3.5 h-3.5" />
                 <span className="hidden md:inline text-[11px] font-bold">Table</span>
@@ -740,7 +659,7 @@ export function LeadsPage() {
         )}
       </div>
 
-      {/* 4. VIEW MODE 1: PCL ERP INSPIRED 3XL CARDS GRID (DEFAULT) */}
+      {/* 3. VIEW MODE 1: CLEAN CARDS GRID */}
       {viewMode === 'cards' && (
         <div className="space-y-4">
           {displayedLeads.length === 0 ? (
@@ -799,13 +718,13 @@ export function LeadsPage() {
                             </span>
                           ) : (
                             <span className="px-2.5 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-50 text-amber-800 border border-amber-200/90 flex items-center gap-1">
-                              <Flame className="w-2.5 h-2.5 text-amber-500" /> Needs Web 🔥
+                              Needs Website
                             </span>
                           )}
 
                           {fromRadar && (
                             <span className="px-2 py-0.5 rounded-md text-[9px] font-black bg-blue-50 text-blue-700 border border-blue-200 flex items-center gap-1">
-                              <Compass className="w-2.5 h-2.5" /> Radar Verified
+                              Radar Sourced
                             </span>
                           )}
                         </div>
@@ -966,8 +885,8 @@ export function LeadsPage() {
                               <Globe className="w-3 h-3 text-slate-500" /> Web
                             </a>
                           ) : (
-                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-extrabold bg-amber-50 text-amber-800 border border-amber-200">
-                              <Flame className="w-3 h-3 text-amber-500" /> Needs Web 🔥
+                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
+                              No Website
                             </span>
                           )}
                         </td>
@@ -1080,7 +999,7 @@ export function LeadsPage() {
                         <div className="flex items-center justify-between text-[11px] pt-1.5 border-t border-slate-100">
                           <span className="font-black text-slate-900 font-numeric">₹{(lead.value || 10000).toLocaleString('en-IN')}</span>
                           {!lead.website ? (
-                            <span className="text-[9px] font-black text-amber-700 bg-amber-50 px-2 py-0.5 rounded">Needs Web 🔥</span>
+                            <span className="text-[9px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">No Website</span>
                           ) : (
                             <span className="text-[9px] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded">Has Web</span>
                           )}
