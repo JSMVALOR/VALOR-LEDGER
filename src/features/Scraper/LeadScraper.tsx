@@ -23,7 +23,7 @@ import {
   RotateCcw,
   MessageCircle
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useStore, TEAM_MEMBERS, getWhatsAppUrl, type Lead, type Priority, type LeadStage } from '../../lib/store';
 
 const DEFAULT_BLOCKED_KEYWORDS = [
@@ -120,10 +120,23 @@ const POPULAR_CITIES = ['Bangalore', 'Chennai', 'Mumbai', 'Delhi', 'Hyderabad', 
 
 export function LeadScraper() {
   const { addLeadsBatch, currentUser, leads, isSuperadmin } = useStore();
+  const [searchParams] = useSearchParams();
 
-  const [selectedCity, setSelectedCity] = useState('Bangalore');
-  const [customCity, setCustomCity] = useState('');
-  const [selectedIndustry, setSelectedIndustry] = useState('Legal & Law Chambers');
+  const urlCity = searchParams.get('city') || '';
+  const urlIndustry = searchParams.get('industry') || '';
+
+  const [selectedCity, setSelectedCity] = useState(() => {
+    if (urlCity && POPULAR_CITIES.includes(urlCity)) return urlCity;
+    return 'Bangalore';
+  });
+  const [customCity, setCustomCity] = useState(() => {
+    if (urlCity && !POPULAR_CITIES.includes(urlCity)) return urlCity;
+    return '';
+  });
+  const [selectedIndustry, setSelectedIndustry] = useState(() => {
+    if (urlIndustry && SMB_PRESETS[urlIndustry]) return urlIndustry;
+    return 'Legal & Law Chambers';
+  });
   const [webFilter, setWebFilter] = useState<'mixed' | 'needs-web-only' | 'has-web-only'>('mixed');
   const [batchCount, setBatchCount] = useState(15);
   const [assignedRep, setAssignedRep] = useState('round-robin');
@@ -699,10 +712,11 @@ export function LeadScraper() {
             
             <div className="flex items-center gap-2">
               <Link
-                to="/leads"
-                className="text-xs font-bold text-blue-600 hover:text-blue-700 flex items-center gap-1 bg-blue-50 px-3 py-1.5 rounded-xl border border-blue-200"
+                to="/leads?filter=fresh"
+                className="text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 flex items-center gap-1.5 px-4 py-2 rounded-xl shadow-xs transition-all"
               >
-                Go to Pipeline <ArrowRight className="w-3.5 h-3.5" />
+                <span>View {discoveredLeads.length} Fresh Leads in Pipeline</span>
+                <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
