@@ -448,176 +448,71 @@ export function LeadsPage() {
         </div>
       </div>
 
-      {/* 2. TOOLBAR WITH FROSTED CAPSULE TABS & VIEW SWITCHER (ZERO REDUNDANT STATS) */}
+      {/* 2. UNIFIED WORKSPACE CONTROL DECK */}
       <div className="space-y-3">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          
-          {/* Segment Pills Inside Frosted Capsule */}
-          <div className="p-1.5 bg-slate-100/90 backdrop-blur-md rounded-2xl border border-slate-200/80 flex items-center gap-1 overflow-x-auto no-scrollbar shadow-2xs">
-            <button
-              onClick={() => { setFilterMode('all'); setVisibleCount(30); }}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
-                filterMode === 'all'
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/80'
-              }`}
-            >
-              All ({leads.length})
-            </button>
-
-            <button
-              onClick={() => { setFilterMode('radar-fresh'); setVisibleCount(30); }}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
-                filterMode === 'radar-fresh'
-                  ? 'bg-blue-600 text-white shadow-xs'
-                  : 'text-blue-700 hover:bg-blue-50/80'
-              }`}
-            >
-              Radar Fresh ({countRadarFresh})
-            </button>
-
-            <button
-              onClick={() => { setFilterMode('no-website'); setVisibleCount(30); }}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
-                filterMode === 'no-website'
-                  ? 'bg-amber-600 text-white shadow-xs'
-                  : 'text-amber-800 hover:bg-amber-50/80'
-              }`}
-            >
-              Needs Web ({countNoWebsite})
-            </button>
-
-            <button
-              onClick={() => { setFilterMode('has-website'); setVisibleCount(30); }}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
-                filterMode === 'has-website'
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/80'
-              }`}
-            >
-              Has Web ({countHasWebsite})
-            </button>
-
-            {currentUser && (
+        {/* Row 1: Segment Tabs (Full Width, Breathable, Zero Clipping) */}
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+          {[
+            { id: 'all', label: 'All Accounts', count: leads.length },
+            { id: 'radar-fresh', label: 'Radar Fresh', count: countRadarFresh },
+            { id: 'no-website', label: 'Needs Website', count: countNoWebsite },
+            { id: 'has-website', label: 'Has Website', count: countHasWebsite },
+            ...(currentUser ? [{ id: 'my-leads', label: 'My Claims', count: countMyLeads }] : []),
+            { id: 'meetings', label: 'Demos / Meetings', count: countMeetings },
+            { id: 'won', label: 'Closed Won', count: countWon },
+          ].map(tab => {
+            const isActive = filterMode === tab.id;
+            return (
               <button
-                onClick={() => { setFilterMode('my-leads'); setVisibleCount(30); }}
-                className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
-                  filterMode === 'my-leads'
-                    ? 'bg-indigo-600 text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-white/80'
+                key={tab.id}
+                onClick={() => { setFilterMode(tab.id as any); setVisibleCount(30); }}
+                className={`px-4 py-2.5 rounded-2xl text-xs font-bold transition-all flex items-center gap-2 shrink-0 ${
+                  isActive
+                    ? 'bg-slate-900 text-white shadow-sm'
+                    : 'bg-white border border-slate-200/90 text-slate-600 hover:text-slate-900 hover:border-slate-300'
                 }`}
               >
-                My Claims ({countMyLeads})
+                <span>{tab.label}</span>
+                <span className={`px-2 py-0.5 rounded-lg text-[10px] font-black font-numeric transition-colors ${
+                  isActive
+                    ? 'bg-white/20 text-white'
+                    : 'bg-slate-100 text-slate-600'
+                }`}>
+                  {tab.count}
+                </span>
               </button>
-            )}
+            );
+          })}
+        </div>
 
-            <button
-              onClick={() => { setFilterMode('meetings'); setVisibleCount(30); }}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
-                filterMode === 'meetings'
-                  ? 'bg-purple-600 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/80'
-              }`}
-            >
-              Demos ({countMeetings})
-            </button>
-
-            <button
-              onClick={() => { setFilterMode('won'); setVisibleCount(30); }}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
-                filterMode === 'won'
-                  ? 'bg-emerald-600 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-white/80'
-              }`}
-            >
-              Won ({countWon})
-            </button>
-          </div>
-
-          {/* Search, Filter Popover & 3 View Modes */}
-          <div className="flex items-center gap-2">
-            <div className="relative flex-1 sm:w-64">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+        {/* Row 2: Search, Inline Quick Filters & View Switcher */}
+        <div className="bg-white/95 backdrop-blur-xl border border-slate-200/90 rounded-2xl p-2.5 shadow-2xs flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+          {/* Left: Search Input + Inline Fast Selectors */}
+          <div className="flex items-center gap-2 flex-1 min-w-0">
+            <div className="relative flex-1 max-w-md">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
-                placeholder="Search practice, doctor, city..."
+                placeholder="Search practice, doctor, phone, location..."
                 value={search}
                 onChange={(e) => { setSearch(e.target.value); setVisibleCount(30); }}
-                className="w-full pl-8 pr-7 py-2 bg-white border border-slate-200/90 rounded-2xl text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 transition-colors shadow-2xs font-medium"
+                className="w-full pl-9 pr-8 py-2 bg-slate-50 border border-slate-200/80 rounded-xl text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:bg-white transition-all font-medium"
               />
               {search && (
                 <button
                   onClick={() => setSearch('')}
                   className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5"
                 >
-                  <X className="w-3 h-3" />
+                  <X className="w-3.5 h-3.5" />
                 </button>
               )}
             </div>
 
-            <button
-              onClick={() => setShowFilters(!showFilters)}
-              className={`px-3 py-2 border rounded-2xl text-xs font-bold flex items-center gap-1.5 transition-all shadow-2xs ${
-                showFilters || cityFilter !== 'All' || industryFilter !== 'All' || repFilter !== 'All'
-                  ? 'bg-blue-50 border-blue-200 text-blue-700'
-                  : 'bg-white border-slate-200/90 text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <SlidersHorizontal className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Filter</span>
-            </button>
-
-            {/* 3 View Modes */}
-            <div className="flex items-center bg-white border border-slate-200/90 rounded-2xl p-0.5 shadow-2xs shrink-0">
-              <button
-                onClick={() => setViewMode('cards')}
-                className={`p-2 rounded-xl text-xs transition-colors flex items-center gap-1 ${
-                  viewMode === 'cards' 
-                    ? 'bg-slate-900 text-white font-bold shadow-xs' 
-                    : 'text-slate-500 hover:text-slate-800'
-                }`}
-                title="Cards view"
-              >
-                <LayoutGrid className="w-3.5 h-3.5" />
-                <span className="hidden md:inline text-[11px] font-bold">Cards</span>
-              </button>
-              <button
-                onClick={() => setViewMode('table')}
-                className={`p-2 rounded-xl text-xs transition-colors flex items-center gap-1 ${
-                  viewMode === 'table' 
-                    ? 'bg-slate-900 text-white font-bold shadow-xs' 
-                    : 'text-slate-500 hover:text-slate-800'
-                }`}
-                title="Table view"
-              >
-                <List className="w-3.5 h-3.5" />
-                <span className="hidden md:inline text-[11px] font-bold">Table</span>
-              </button>
-              <button
-                onClick={() => setViewMode('board')}
-                className={`p-2 rounded-xl text-xs transition-colors flex items-center gap-1 ${
-                  viewMode === 'board' 
-                    ? 'bg-slate-900 text-white font-bold shadow-xs' 
-                    : 'text-slate-500 hover:text-slate-800'
-                }`}
-                title="Pipeline Kanban board"
-              >
-                <Columns3 className="w-3.5 h-3.5" />
-                <span className="hidden md:inline text-[11px] font-bold">Board</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Expandable Refine Popover */}
-        {showFilters && (
-          <div className="p-4 bg-white border border-slate-200/90 rounded-3xl flex flex-wrap items-center gap-3 text-xs shadow-sm animate-fade-in">
-            <span className="font-extrabold text-slate-500 uppercase text-[10px] tracking-wider">Refine Options:</span>
-            
+            {/* Direct Inline City Filter */}
             <select
               value={cityFilter}
               onChange={(e) => { setCityFilter(e.target.value); setVisibleCount(30); }}
-              className="px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 font-bold focus:outline-none"
+              className="hidden sm:block px-3 py-2 bg-slate-50 border border-slate-200/80 rounded-xl text-xs text-slate-700 font-bold focus:outline-none shrink-0"
             >
               <option value="All">All Cities ({cities.length - 1})</option>
               {cities.filter(c => c !== 'All').map(c => (
@@ -625,10 +520,11 @@ export function LeadsPage() {
               ))}
             </select>
 
+            {/* Direct Inline Industry Filter */}
             <select
               value={industryFilter}
               onChange={(e) => { setIndustryFilter(e.target.value); setVisibleCount(30); }}
-              className="px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-700 font-bold focus:outline-none max-w-[240px] truncate"
+              className="hidden lg:block px-3 py-2 bg-slate-50 border border-slate-200/80 rounded-xl text-xs text-slate-700 font-bold focus:outline-none max-w-[210px] truncate shrink-0"
             >
               <option value="All">All Industries ({industries.length - 1})</option>
               {industries.filter(i => i !== 'All').map(i => (
@@ -636,27 +532,73 @@ export function LeadsPage() {
               ))}
             </select>
 
-            <select
-              value={repFilter}
-              onChange={(e) => { setRepFilter(e.target.value); setVisibleCount(30); }}
-              className="px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-blue-700 font-bold focus:outline-none capitalize"
-            >
-              <option value="All">All Team Claims</option>
-              {TEAM_MEMBERS.map(m => (
-                <option key={m.id} value={m.id}>{m.name}</option>
-              ))}
-            </select>
+            {/* Superadmin Rep Scope Selector */}
+            {isSuperadmin && (
+              <select
+                value={repFilter}
+                onChange={(e) => { setRepFilter(e.target.value); setVisibleCount(30); }}
+                className="hidden xl:block px-3 py-2 bg-slate-50 border border-slate-200/80 rounded-xl text-xs text-blue-700 font-bold focus:outline-none capitalize shrink-0"
+              >
+                <option value="All">All Reps</option>
+                {TEAM_MEMBERS.map(m => (
+                  <option key={m.id} value={m.id}>{m.name}</option>
+                ))}
+              </select>
+            )}
 
+            {/* If filters applied: Reset button */}
             {(cityFilter !== 'All' || industryFilter !== 'All' || repFilter !== 'All') && (
               <button
                 onClick={() => { setCityFilter('All'); setIndustryFilter('All'); setRepFilter('All'); }}
-                className="text-xs text-blue-600 hover:underline font-extrabold ml-auto"
+                className="text-xs text-blue-600 hover:underline font-bold px-2 whitespace-nowrap shrink-0"
               >
-                Reset filters
+                Reset
               </button>
             )}
           </div>
-        )}
+
+          {/* Right: View Switcher */}
+          <div className="flex items-center gap-1.5 self-end md:self-auto shrink-0 border-t md:border-t-0 pt-2 md:pt-0 border-slate-100">
+            <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 mr-1 hidden sm:inline">View:</span>
+            <div className="flex items-center bg-slate-100 p-1 rounded-xl">
+              <button
+                onClick={() => setViewMode('cards')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
+                  viewMode === 'cards'
+                    ? 'bg-white text-slate-900 shadow-xs'
+                    : 'text-slate-500 hover:text-slate-800'
+                }`}
+              >
+                <LayoutGrid className="w-3.5 h-3.5" />
+                <span>Cards</span>
+              </button>
+
+              <button
+                onClick={() => setViewMode('table')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
+                  viewMode === 'table'
+                    ? 'bg-white text-slate-900 shadow-xs'
+                    : 'text-slate-500 hover:text-slate-800'
+                }`}
+              >
+                <List className="w-3.5 h-3.5" />
+                <span>Table</span>
+              </button>
+
+              <button
+                onClick={() => setViewMode('board')}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 ${
+                  viewMode === 'board'
+                    ? 'bg-white text-slate-900 shadow-xs'
+                    : 'text-slate-500 hover:text-slate-800'
+                }`}
+              >
+                <Columns3 className="w-3.5 h-3.5" />
+                <span>Board</span>
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* 3. VIEW MODE 1: CLEAN CARDS GRID */}
