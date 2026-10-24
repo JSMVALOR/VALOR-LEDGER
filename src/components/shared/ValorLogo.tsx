@@ -1,23 +1,27 @@
 /* © 2026 JSM VALOR. All Rights Reserved. */
 
-export default function ValorLogo({ className = "" }: { className?: string }) {
-    return (
-        <div className={`flex items-center gap-2 select-none ${className}`}>
-            {/* JSM Sign */}
-            <span 
-                className="text-primary font-serif italic tracking-tight translate-y-[2px]" 
-                style={{ fontSize: "1.4em", lineHeight: 1, fontWeight: 700 }}
-            >
-                JSM
-            </span>
-            
-            {/* VALOR Text part */}
-            <div className="relative flex flex-col justify-end">
-                <div className="flex items-baseline leading-none" style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 900 }}>
-                    <span className="text-foreground tracking-tight" style={{ fontSize: "1.4em" }}>VALOR</span>
-                    <span className="text-red-500" style={{ fontSize: "1.4em" }}>.</span>
-                </div>
-            </div>
-        </div>
-    );
+export default function ValorLogo({ className = "", showPrefix = true }: { className?: string; showPrefix?: boolean }) {
+  return (
+    <div className={`flex items-baseline gap-1.5 select-none group cursor-pointer ${className}`}>
+      {showPrefix && (
+        <span 
+          className="text-[#FF2E23] font-editorial italic font-bold tracking-tight text-xs uppercase opacity-90 translate-y-[-1px]"
+          style={{ letterSpacing: '0.1em' }}
+        >
+          JSM
+        </span>
+      )}
+      <span 
+        className="text-[#1D1611] font-editorial italic font-bold text-xl sm:text-2xl transition-colors"
+        style={{ letterSpacing: '0.04em' }}
+      >
+        VALOR
+        <span 
+          className="text-[#FF2E23] inline-block transition-transform duration-200 group-hover:scale-125 origin-bottom"
+        >
+          .
+        </span>
+      </span>
+    </div>
+  );
 }

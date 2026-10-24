@@ -8,9 +8,20 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['Outfit', 'Inter', '-apple-system', 'sans-serif'],
+        serif: ['Playfair Display', 'Georgia', 'serif'],
+        editorial: ['Playfair Display', 'Georgia', 'serif'],
+        body: ['Outfit', '-apple-system', 'sans-serif'],
+        ui: ['Inter', '-apple-system', 'sans-serif'],
+        badge: ['Cinzel', 'serif'],
       },
       colors: {
+        obsidian: "#1D1611",
+        crimson: "#FF2E23",
+        burgundy: "#991B1B",
+        sandstone: "#F7F1E5",
+        parchment: "#FAF6ED",
+        warmCharcoal: "#5C4E40",
         border: "rgb(var(--border) / <alpha-value>)",
         input: "rgb(var(--input) / <alpha-value>)",
         ring: "rgb(var(--primary) / <alpha-value>)",

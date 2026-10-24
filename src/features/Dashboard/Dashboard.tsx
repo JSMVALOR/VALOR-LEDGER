@@ -11,7 +11,8 @@ import {
   Clock, 
   MessageCircle, 
   Zap,
-  ArrowRight
+  ArrowRight,
+  ShieldCheck
 } from 'lucide-react';
 import { useStore, TEAM_MEMBERS, getWhatsAppUrl } from '../../lib/store';
 
@@ -60,37 +61,40 @@ export function DashboardCharts() {
   const userDisplayName = currentUser?.name || currentUser?.username || 'Team Member';
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto w-full pb-20 md:pb-6">
+    <div className="space-y-6 max-w-7xl mx-auto w-full pb-20 md:pb-6 font-sans">
       {/* Executive Welcome Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-[rgba(29,22,17,0.12)] shadow-xs">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-xl font-bold tracking-tight text-slate-900">
-              {isSuperadmin ? 'Sales Command · Today' : `Welcome back, ${userDisplayName}`}
-            </h1>
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200">
+          <div className="flex items-center gap-2.5">
+            <span className="font-badge uppercase tracking-[0.15em] text-[10px] text-[#5C4E40] font-bold">
+              Sales Command · Today
+            </span>
+            <span className="px-2.5 py-0.5 rounded-full text-[9px] font-bold font-badge uppercase tracking-[0.15em] bg-[#FAF6ED] text-[#FF2E23] border border-[#FF2E23]/25">
               {currentUser?.role || 'user'}
             </span>
           </div>
-          <p className="text-xs text-slate-500 mt-1">
+          <h1 className="text-2xl sm:text-3xl font-serif font-bold tracking-tight text-[#1D1611] mt-1">
+            {isSuperadmin ? 'Commercial Operations' : `Welcome back, ${userDisplayName}`}
+          </h1>
+          <p className="text-xs font-body text-[#5C4E40] mt-1.5 max-w-2xl leading-relaxed">
             {isSuperadmin 
-              ? `Organization overview across ${allLeads.length} commercial accounts and ${TEAM_MEMBERS.length} active reps.`
-              : `You have ${leadsNeedingWebsite.length} assigned businesses without websites waiting for contact.`}
+              ? `Unified commercial intelligence across ${allLeads.length} accounts and ${TEAM_MEMBERS.length} active enterprise reps.`
+              : `You have ${leadsNeedingWebsite.length} high-intent business accounts without active digital presence.`}
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5 shrink-0">
           <Link
             to="/leads"
-            className="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-xs transition-colors flex items-center gap-1.5"
+            className="px-4 py-2.5 rounded-xl bg-[#FF2E23] hover:bg-[#E02015] active:scale-98 text-white font-ui font-bold text-xs shadow-md shadow-[#FF2E23]/20 transition-all flex items-center gap-2"
           >
             <Zap className="w-3.5 h-3.5" /> Start Outbound Dialer
           </Link>
           <Link
             to="/leads"
-            className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition-colors flex items-center gap-1.5"
+            className="px-4 py-2.5 rounded-xl bg-[#FAF6ED] hover:bg-[#F7F1E5] text-[#1D1611] font-ui font-semibold text-xs border border-[rgba(29,22,17,0.14)] transition-all flex items-center gap-1.5"
           >
-            View Pipeline <ChevronRight className="w-3.5 h-3.5" />
+            View Pipeline <ChevronRight className="w-3.5 h-3.5 text-[#5C4E40]" />
           </Link>
         </div>
       </div>
@@ -98,85 +102,88 @@ export function DashboardCharts() {
       {/* 4 Core KPI Metric Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {/* Metric 1 */}
-        <div className="bg-white border border-slate-200 p-4 rounded-2xl shadow-2xs space-y-1">
-          <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
+        <div className="bg-white border border-[rgba(29,22,17,0.12)] p-5 rounded-3xl shadow-xs space-y-2">
+          <div className="flex items-center justify-between text-[#5C4E40] text-[10px] font-badge uppercase tracking-[0.15em]">
             <span>{isSuperadmin ? 'Org Pipeline Value' : 'My Pipeline Value'}</span>
-            <TrendingUp className="w-4 h-4 text-blue-600" />
+            <TrendingUp className="w-4 h-4 text-[#FF2E23]" />
           </div>
-          <p className="text-2xl font-bold text-slate-900 font-numeric">{formattedPipeline}</p>
-          <p className="text-[11px] text-slate-400 font-numeric">{totalLeads} total accounts</p>
+          <p className="text-3xl font-serif font-bold text-[#1D1611]">{formattedPipeline}</p>
+          <p className="text-[11px] font-body text-[#5C4E40]">{totalLeads} total accounts registered</p>
         </div>
 
         {/* Metric 2 */}
-        <div className="bg-white border border-slate-200 p-4 rounded-2xl shadow-2xs space-y-1">
-          <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
+        <div className="bg-white border border-[rgba(29,22,17,0.12)] p-5 rounded-3xl shadow-xs space-y-2">
+          <div className="flex items-center justify-between text-[#5C4E40] text-[10px] font-badge uppercase tracking-[0.15em]">
             <span>Needs Website</span>
-            <Flame className="w-4 h-4 text-amber-500" />
+            <Flame className="w-4 h-4 text-[#FF2E23]" />
           </div>
-          <p className="text-2xl font-bold text-amber-600 font-numeric">{leadsNeedingWebsite.length}</p>
-          <p className="text-[11px] text-slate-400">Prime web development targets</p>
+          <p className="text-3xl font-serif font-bold text-[#FF2E23]">{leadsNeedingWebsite.length}</p>
+          <p className="text-[11px] font-body text-[#5C4E40]">Prime high-margin targets</p>
         </div>
 
         {/* Metric 3 */}
-        <div className="bg-white border border-slate-200 p-4 rounded-2xl shadow-2xs space-y-1">
-          <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
+        <div className="bg-white border border-[rgba(29,22,17,0.12)] p-5 rounded-3xl shadow-xs space-y-2">
+          <div className="flex items-center justify-between text-[#5C4E40] text-[10px] font-badge uppercase tracking-[0.15em]">
             <span>Direct Phone Numbers</span>
             <Phone className="w-4 h-4 text-emerald-600" />
           </div>
-          <p className="text-2xl font-bold text-slate-900 font-numeric">{reachableLeads.length}</p>
-          <p className="text-[11px] text-slate-400">100% verified Indian contacts</p>
+          <p className="text-3xl font-serif font-bold text-[#1D1611]">{reachableLeads.length}</p>
+          <p className="text-[11px] font-body text-[#5C4E40]">100% verified Indian contacts</p>
         </div>
 
         {/* Metric 4 */}
-        <div className="bg-white border border-slate-200 p-4 rounded-2xl shadow-2xs space-y-1">
-          <div className="flex items-center justify-between text-slate-500 text-xs font-medium">
+        <div className="bg-white border border-[rgba(29,22,17,0.12)] p-5 rounded-3xl shadow-xs space-y-2">
+          <div className="flex items-center justify-between text-[#5C4E40] text-[10px] font-badge uppercase tracking-[0.15em]">
             <span>Demos & Meetings</span>
-            <Calendar className="w-4 h-4 text-purple-600" />
+            <Calendar className="w-4 h-4 text-[#991B1B]" />
           </div>
-          <p className="text-2xl font-bold text-slate-900 font-numeric">{meetingsScheduled.length}</p>
-          <p className="text-[11px] text-slate-400">In negotiation</p>
+          <p className="text-3xl font-serif font-bold text-[#1D1611]">{meetingsScheduled.length}</p>
+          <p className="text-[11px] font-body text-[#5C4E40]">In commercial negotiation</p>
         </div>
       </div>
 
       {/* Main Split: Immediate Call Queue (Left) & Pipeline Funnel (Right) */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {/* Priority Outbound Queue (2 Cols) */}
-        <div className="lg:col-span-2 bg-white border border-slate-200 rounded-2xl p-5 shadow-2xs space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div className="lg:col-span-2 bg-white border border-[rgba(29,22,17,0.12)] rounded-3xl p-6 shadow-xs space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-[rgba(29,22,17,0.08)]">
             <div>
-              <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-                <Flame className="w-4 h-4 text-amber-500" /> Priority Outbound Queue (Today)
+              <span className="text-[10px] font-badge uppercase tracking-[0.15em] text-[#5C4E40] block mb-0.5">
+                EXECUTION QUEUE
+              </span>
+              <h2 className="text-base font-serif font-bold text-[#1D1611] flex items-center gap-2">
+                <Flame className="w-4 h-4 text-[#FF2E23]" /> Priority Outbound Queue (Today)
               </h2>
-              <p className="text-xs text-slate-400">Accounts without a verified website ready for 1-tap pitch</p>
+              <p className="text-xs font-body text-[#5C4E40] mt-0.5">Accounts without verified web presence ready for immediate pitch</p>
             </div>
-            <Link to="/leads" className="text-xs font-semibold text-blue-600 hover:underline">
-              Launch Dialer →
+            <Link to="/leads" className="text-xs font-ui font-bold text-[#FF2E23] hover:underline">
+              Launch Outbound Dialer →
             </Link>
           </div>
 
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-[rgba(29,22,17,0.08)]">
             {priorityQueue.map(lead => {
               const cleanPhone = (lead.phone || '').split('/')[0].replace(/[^0-9+]/g, '');
 
               return (
-                <div key={lead.id} className="py-3 flex items-center justify-between gap-3 group">
+                <div key={lead.id} className="py-3.5 flex items-center justify-between gap-3 group">
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-semibold text-slate-900 text-xs truncate">
+                    <h3 className="font-ui font-bold text-[#1D1611] text-xs truncate group-hover:text-[#FF2E23] transition-colors">
                       {lead.company}
                     </h3>
-                    <p className="text-[11px] text-slate-500 truncate mt-0.5">
+                    <p className="text-[11px] font-body text-[#5C4E40] truncate mt-0.5">
                       {lead.contactPerson || 'Decision Maker'} · {lead.city} · {lead.industry}
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    <span className="text-[11px] font-semibold text-slate-400 font-numeric hidden sm:inline mr-1">
+                  <div className="flex items-center gap-2 shrink-0">
+                    <span className="text-[11px] font-ui font-semibold text-[#5C4E40] hidden sm:inline mr-1">
                       ₹{(lead.value || 10000).toLocaleString('en-IN')}
                     </span>
                     <a
                       href={`tel:${cleanPhone}`}
                       title="Direct Phone Call"
-                      className="p-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs flex items-center gap-1 transition-colors shadow-2xs"
+                      className="p-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-ui font-bold text-xs flex items-center gap-1 transition-all shadow-xs"
                     >
                       <Phone className="w-3.5 h-3.5" />
                     </a>
@@ -185,7 +192,7 @@ export function DashboardCharts() {
                       target="_blank"
                       rel="noreferrer"
                       title="Send WhatsApp Pitch"
-                      className="p-1.5 rounded-lg bg-[#25D366] hover:bg-[#1EBE5D] text-white font-semibold text-xs flex items-center gap-1 transition-colors shadow-2xs"
+                      className="p-2 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white font-ui font-bold text-xs flex items-center gap-1 transition-all shadow-xs"
                     >
                       <MessageCircle className="w-3.5 h-3.5" />
                     </a>
@@ -195,7 +202,7 @@ export function DashboardCharts() {
             })}
 
             {priorityQueue.length === 0 && (
-              <div className="py-8 text-center text-xs text-slate-400">
+              <div className="py-8 text-center text-xs font-body text-[#5C4E40]">
                 All priority accounts in this queue have been contacted!
               </div>
             )}
@@ -203,25 +210,36 @@ export function DashboardCharts() {
         </div>
 
         {/* Pipeline Stage Distribution Funnel (1 Col) */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-2xs space-y-4 flex flex-col justify-between">
+        <div className="bg-white border border-[rgba(29,22,17,0.12)] rounded-3xl p-6 shadow-xs space-y-4 flex flex-col justify-between">
           <div>
-            <div className="pb-3 border-b border-slate-100">
-              <h2 className="text-sm font-bold text-slate-900">Pipeline Funnel</h2>
-              <p className="text-xs text-slate-400">Stage distribution across {totalLeads} accounts</p>
+            <div className="pb-3 border-b border-[rgba(29,22,17,0.08)]">
+              <span className="text-[10px] font-badge uppercase tracking-[0.15em] text-[#5C4E40] block mb-0.5">
+                STAGE CONVERSION
+              </span>
+              <h2 className="text-base font-serif font-bold text-[#1D1611]">Pipeline Funnel</h2>
+              <p className="text-xs font-body text-[#5C4E40] mt-0.5">Stage breakdown across {totalLeads} accounts</p>
             </div>
 
-            <div className="space-y-3 mt-4">
+            <div className="space-y-3.5 mt-4">
               {Object.entries(stageCounts).map(([stage, count]) => {
                 const pct = totalLeads > 0 ? Math.round((count / totalLeads) * 100) : 0;
                 return (
-                  <div key={stage} className="space-y-1">
-                    <div className="flex items-center justify-between text-xs font-medium">
-                      <span className="text-slate-700">{stage}</span>
-                      <span className="text-slate-500 font-semibold font-numeric">{count} ({pct}%)</span>
+                  <div key={stage} className="space-y-1.5">
+                    <div className="flex items-center justify-between text-xs font-ui font-medium">
+                      <span className="text-[#1D1611] font-semibold">{stage}</span>
+                      <span className="text-[#5C4E40] font-semibold">{count} ({pct}%)</span>
                     </div>
-                    <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+                    <div className="h-1.5 w-full bg-[#FAF6ED] border border-[rgba(29,22,17,0.08)] rounded-full overflow-hidden">
                       <div 
-                        className={`h-full rounded-full ${stage === 'Won' ? 'bg-emerald-500' : stage === 'Meeting Scheduled' ? 'bg-purple-500' : 'bg-blue-600'}`}
+                        className={`h-full rounded-full transition-all duration-500 ${
+                          stage === 'Won' 
+                            ? 'bg-emerald-600' 
+                            : stage === 'Meeting Scheduled' 
+                            ? 'bg-[#991B1B]' 
+                            : stage === 'Qualified'
+                            ? 'bg-[#1D1611]'
+                            : 'bg-[#FF2E23]'
+                        }`}
                         style={{ width: `${Math.max(pct, 2)}%` }}
                       />
                     </div>
@@ -231,8 +249,8 @@ export function DashboardCharts() {
             </div>
           </div>
 
-          <div className="pt-3 border-t border-slate-100 text-center">
-            <Link to="/leads" className="text-xs font-semibold text-blue-600 hover:underline">
+          <div className="pt-3 border-t border-[rgba(29,22,17,0.08)] text-center">
+            <Link to="/leads" className="text-xs font-ui font-bold text-[#FF2E23] hover:underline">
               Inspect Full Pipeline Matrix →
             </Link>
           </div>
@@ -242,18 +260,18 @@ export function DashboardCharts() {
       {/* Bottom Grid: Team Roster (Admin) / Target Pacing & Activity Stream */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {/* Left Column: Team Leaderboard for Admin, or Personal Pacing for Rep */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-2xs space-y-3">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div className="bg-white border border-[rgba(29,22,17,0.12)] rounded-3xl p-6 shadow-xs space-y-3">
+          <div className="flex items-center justify-between pb-3 border-b border-[rgba(29,22,17,0.08)]">
             <div className="flex items-center gap-2">
-              <Users className="w-4 h-4 text-blue-600" />
-              <h2 className="text-sm font-bold text-slate-900">
+              <Users className="w-4 h-4 text-[#FF2E23]" />
+              <h2 className="text-base font-serif font-bold text-[#1D1611]">
                 {isSuperadmin ? 'Team Distribution' : 'My Pacing & Quota'}
               </h2>
             </div>
-            <span className="text-xs text-slate-400">{TEAM_MEMBERS.length} active reps</span>
+            <span className="text-[10px] font-badge uppercase tracking-[0.15em] text-[#5C4E40]">{TEAM_MEMBERS.length} active reps</span>
           </div>
 
-          <div className="space-y-2">
+          <div className="space-y-2.5">
             {TEAM_MEMBERS.map(member => {
               const repLeads = allLeads.filter(l => (l.assignedTo || 'swaroop').toLowerCase() === member.id.toLowerCase());
               const contacted = repLeads.filter(l => l.stage !== 'New').length;
@@ -263,25 +281,27 @@ export function DashboardCharts() {
               return (
                 <div 
                   key={member.id} 
-                  className={`p-3 rounded-xl border flex items-center justify-between gap-3 text-xs transition-colors ${
-                    isMe ? 'bg-blue-50/70 border-blue-200' : 'bg-slate-50 border-slate-100'
+                  className={`p-3 rounded-2xl border flex items-center justify-between gap-3 text-xs transition-all ${
+                    isMe 
+                      ? 'bg-[#FAF6ED] border-[#FF2E23]/40 shadow-xs' 
+                      : 'bg-white border-[rgba(29,22,17,0.1)] hover:bg-[#FAF6ED]/50'
                   }`}
                 >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-8 h-8 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-xs shrink-0">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-8 h-8 rounded-xl bg-[#1D1611] text-white font-ui font-bold flex items-center justify-center text-xs shrink-0 shadow-2xs">
                       {member.avatar}
                     </div>
                     <div className="min-w-0">
-                      <p className="font-semibold text-slate-900 truncate">
-                        {member.name} {isMe && <span className="text-[10px] text-blue-700 font-bold">(You)</span>}
+                      <p className="font-ui font-bold text-[#1D1611] truncate">
+                        {member.name} {isMe && <span className="text-[10px] text-[#FF2E23] font-bold font-badge uppercase tracking-wider ml-1">(You)</span>}
                       </p>
-                      <p className="text-[11px] text-slate-400 capitalize">{member.role}</p>
+                      <p className="text-[11px] font-body text-[#5C4E40] capitalize">{member.role}</p>
                     </div>
                   </div>
 
                   <div className="text-right shrink-0">
-                    <span className="font-semibold text-slate-800 font-numeric">{repLeads.length} leads</span>
-                    <span className="text-[11px] text-slate-400 font-numeric block">{contactRate}% contacted</span>
+                    <span className="font-ui font-bold text-[#1D1611]">{repLeads.length} leads</span>
+                    <span className="text-[11px] font-body text-[#5C4E40] block">{contactRate}% contacted</span>
                   </div>
                 </div>
               );
@@ -290,38 +310,38 @@ export function DashboardCharts() {
         </div>
 
         {/* Right Column: Real-time Action Stream (Superadmin only sees full stream) */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-2xs space-y-3 flex flex-col justify-between">
+        <div className="bg-white border border-[rgba(29,22,17,0.12)] rounded-3xl p-6 shadow-xs space-y-3 flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div className="flex items-center justify-between pb-3 border-b border-[rgba(29,22,17,0.08)]">
               <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-blue-600" />
-                <h2 className="text-sm font-bold text-slate-900">Recent Sales Activity</h2>
+                <Clock className="w-4 h-4 text-[#FF2E23]" />
+                <h2 className="text-base font-serif font-bold text-[#1D1611]">Recent Sales Activity</h2>
               </div>
-              <span className="text-xs text-slate-400">Live events</span>
+              <span className="text-[10px] font-badge uppercase tracking-[0.15em] text-[#5C4E40]">Live events</span>
             </div>
 
             <div className="space-y-2 mt-3 max-h-[220px] overflow-y-auto no-scrollbar">
               {activities.slice(0, 5).map(act => (
-                <div key={act.id} className="p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between text-xs">
+                <div key={act.id} className="p-3 rounded-2xl bg-[#FAF6ED]/70 border border-[rgba(29,22,17,0.08)] flex items-center justify-between text-xs">
                   <div className="min-w-0 flex-1 pr-2">
-                    <p className="font-medium text-slate-800 truncate">
-                      <span className="font-semibold text-slate-900">{act.user}</span> {act.action}
+                    <p className="font-body text-[#1D1611] truncate">
+                      <span className="font-ui font-bold text-[#1D1611]">{act.user}</span> {act.action}
                     </p>
-                    <p className="text-[11px] text-slate-400 truncate">{act.target}</p>
+                    <p className="text-[11px] font-ui text-[#5C4E40] truncate">{act.target}</p>
                   </div>
-                  <span className="text-[10px] text-slate-400 shrink-0">{act.time}</span>
+                  <span className="text-[10px] font-ui font-semibold text-[#5C4E40] shrink-0">{act.time}</span>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="pt-3 border-t border-slate-100 text-right">
+          <div className="pt-3 border-t border-[rgba(29,22,17,0.08)] text-right">
             {isSuperadmin ? (
-              <Link to="/settings" className="text-xs font-semibold text-blue-600 hover:underline">
+              <Link to="/settings" className="text-xs font-ui font-bold text-[#FF2E23] hover:underline">
                 View Full Audit Logs in Settings →
               </Link>
             ) : (
-              <Link to="/leads" className="text-xs font-semibold text-blue-600 hover:underline">
+              <Link to="/leads" className="text-xs font-ui font-bold text-[#FF2E23] hover:underline">
                 Go to My Assigned Pipeline →
               </Link>
             )}

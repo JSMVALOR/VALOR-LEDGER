@@ -51,14 +51,14 @@ const STAGES: LeadStage[] = [
 ];
 
 const STAGE_STYLES: Record<string, string> = {
-  'New': 'bg-blue-50 text-blue-700 border-blue-200/80',
-  'Contacted': 'bg-slate-100 text-slate-700 border-slate-200',
-  'Qualified': 'bg-indigo-50 text-indigo-700 border-indigo-200',
-  'Meeting Scheduled': 'bg-purple-50 text-purple-700 border-purple-200 font-semibold',
-  'Proposal Sent': 'bg-amber-50 text-amber-800 border-amber-200',
-  'Negotiation': 'bg-pink-50 text-pink-700 border-pink-200',
+  'New': 'bg-[#FAF6ED] text-[#1D1611] border-[rgba(29,22,17,0.18)] font-semibold',
+  'Contacted': 'bg-amber-50 text-amber-800 border-amber-200/80 font-medium',
+  'Qualified': 'bg-[#FAF6ED] text-[#FF2E23] border-[#FF2E23]/30 font-semibold',
+  'Meeting Scheduled': 'bg-purple-50 text-purple-800 border-purple-200/80 font-semibold',
+  'Proposal Sent': 'bg-rose-50 text-rose-800 border-rose-200/80 font-medium',
+  'Negotiation': 'bg-pink-50 text-pink-700 border-pink-200 font-medium',
   'Won': 'bg-emerald-50 text-emerald-800 border-emerald-300 font-bold',
-  'Lost': 'bg-rose-50 text-rose-700 border-rose-200'
+  'Lost': 'bg-slate-100 text-slate-500 border-slate-200 font-medium'
 };
 
 export function LeadsPage() {
@@ -377,33 +377,34 @@ export function LeadsPage() {
     <div className="space-y-5 max-w-[1700px] mx-auto w-full pb-24 md:pb-12 font-sans">
       
       {/* 1. PCL ERP ELEVATED FROSTED MASTER BANNER (CLEAN & MINIMAL) */}
-      <div className="relative overflow-hidden rounded-3xl bg-white/95 backdrop-blur-2xl border border-slate-200/90 p-6 sm:p-7 shadow-sm">
+      {/* Editorial Header Bar */}
+      <div className="relative overflow-hidden rounded-3xl bg-white border border-[rgba(29,22,17,0.12)] p-6 sm:p-7 shadow-xs">
         <div className="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-5">
           
           {/* Left Title & Breadcrumbs */}
           <div className="flex items-center gap-4 min-w-0">
-            <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-blue-50 border border-blue-200/80 text-blue-600 flex items-center justify-center shrink-0 shadow-xs">
-              <Building2 className="w-7 h-7 text-blue-600" />
+            <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-[#FAF6ED] border border-[rgba(29,22,17,0.14)] text-[#1D1611] flex items-center justify-center shrink-0 shadow-xs">
+              <Building2 className="w-7 h-7 text-[#FF2E23]" />
             </div>
             
             <div className="space-y-1 min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-slate-400">
-                  <span className="text-blue-600">PROSPECT REGISTRY</span>
-                  <span>/</span>
+                <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[10px] font-bold font-badge uppercase tracking-[0.15em] text-[#5C4E40]">
+                  <span className="text-[#1D1611]">PROSPECT REGISTRY</span>
+                  <span className="text-[#5C4E40]/40">/</span>
                   <span>COMMERCIAL PIPELINE</span>
                 </nav>
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 border border-emerald-200 text-emerald-700">
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold font-badge uppercase tracking-[0.15em] bg-[#FAF6ED] border border-[#FF2E23]/25 text-[#1D1611]">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                   Live Sync · ₹{(totalPipelineValue / 100000).toFixed(1)}L Pipeline
                 </span>
               </div>
 
-              <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight leading-tight">
+              <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#1D1611] tracking-tight leading-tight">
                 Commercial Leads
               </h1>
               
-              <p className="text-xs sm:text-sm text-slate-500 font-medium max-w-xl leading-relaxed">
+              <p className="text-xs sm:text-sm font-body text-[#5C4E40] font-normal max-w-xl leading-relaxed">
                 Tap <b>Call Now</b> to auto-claim and launch the dialer. All outcomes sync live to Supabase.
               </p>
             </div>
@@ -413,7 +414,7 @@ export function LeadsPage() {
           <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap justify-start xl:justify-end shrink-0">
             <button
               onClick={() => setOpenAddModal(true)}
-              className="px-4 py-2.5 bg-slate-900 hover:bg-slate-800 active:scale-98 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-xs transition-all"
+              className="px-4 py-2.5 bg-[#1D1611] hover:bg-black active:scale-98 text-white font-ui text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-xs transition-all"
             >
               <Plus className="w-4 h-4" />
               <span>Add Lead</span>
@@ -421,7 +422,7 @@ export function LeadsPage() {
 
             <Link
               to={`/radar?industry=${encodeURIComponent(industryFilter !== 'All' ? industryFilter : '')}&city=${encodeURIComponent(cityFilter !== 'All' ? cityFilter : '')}`}
-              className="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 active:scale-98 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-xs transition-all"
+              className="px-4 py-2.5 bg-[#FF2E23] hover:bg-[#E02015] active:scale-98 text-white font-ui text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-md shadow-[#FF2E23]/20 transition-all"
               title="Launch SMB Radar for targeted discovery"
             >
               <Compass className="w-4 h-4" />
@@ -431,15 +432,15 @@ export function LeadsPage() {
             <button
               onClick={handleRefresh}
               disabled={isRefreshing || isLoadingCloud}
-              className="p-2.5 bg-white hover:bg-slate-50 active:scale-98 border border-slate-200/90 text-slate-600 text-xs font-bold rounded-xl transition-all shadow-2xs"
+              className="p-2.5 bg-[#FAF6ED] hover:bg-[#F7F1E5] active:scale-98 border border-[rgba(29,22,17,0.14)] text-[#1D1611] text-xs font-bold rounded-xl transition-all shadow-xs"
               title="Sync latest from Supabase"
             >
-              <RefreshCw className={`w-4 h-4 ${isRefreshing || isLoadingCloud ? 'animate-spin text-blue-600' : ''}`} />
+              <RefreshCw className={`w-4 h-4 ${isRefreshing || isLoadingCloud ? 'animate-spin text-[#FF2E23]' : ''}`} />
             </button>
 
             <button
               onClick={handleExportCSV}
-              className="p-2.5 bg-white hover:bg-slate-50 active:scale-98 border border-slate-200/90 text-slate-600 text-xs font-bold rounded-xl transition-all shadow-2xs"
+              className="p-2.5 bg-[#FAF6ED] hover:bg-[#F7F1E5] active:scale-98 border border-[rgba(29,22,17,0.14)] text-[#1D1611] text-xs font-bold rounded-xl transition-all shadow-xs"
               title="Export filtered leads to CSV"
             >
               <Download className="w-4 h-4" />
@@ -497,7 +498,7 @@ export function LeadsPage() {
                 placeholder="Search practice, doctor, phone, location..."
                 value={search}
                 onChange={(e) => { setSearch(e.target.value); setVisibleCount(30); }}
-                className="w-full pl-9 pr-8 py-2 bg-slate-50 border border-slate-200/80 rounded-xl text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500 focus:bg-white transition-all font-medium"
+                className="w-full pl-9 pr-8 py-2 bg-white border border-[rgba(29,22,17,0.14)] rounded-xl text-xs text-[#1D1611] placeholder:text-[#5C4E40]/50 focus:outline-none focus:border-[#FF2E23] focus:ring-1 focus:ring-[#FF2E23]/20 transition-all font-ui font-medium"
               />
               {search && (
                 <button
@@ -513,7 +514,7 @@ export function LeadsPage() {
             <select
               value={cityFilter}
               onChange={(e) => { setCityFilter(e.target.value); setVisibleCount(30); }}
-              className="hidden sm:block px-3 py-2 bg-slate-50 border border-slate-200/80 rounded-xl text-xs text-slate-700 font-bold focus:outline-none shrink-0"
+              className="hidden sm:block px-3 py-2 bg-white border border-[rgba(29,22,17,0.14)] rounded-xl text-xs text-[#1D1611] font-ui font-semibold focus:outline-none focus:border-[#FF2E23] shrink-0"
             >
               <option value="All">All Cities ({cities.length - 1})</option>
               {cities.filter(c => c !== 'All').map(c => (
@@ -525,7 +526,7 @@ export function LeadsPage() {
             <select
               value={industryFilter}
               onChange={(e) => { setIndustryFilter(e.target.value); setVisibleCount(30); }}
-              className="hidden lg:block px-3 py-2 bg-slate-50 border border-slate-200/80 rounded-xl text-xs text-slate-700 font-bold focus:outline-none max-w-[210px] truncate shrink-0"
+              className="hidden lg:block px-3 py-2 bg-white border border-[rgba(29,22,17,0.14)] rounded-xl text-xs text-[#1D1611] font-ui font-semibold focus:outline-none focus:border-[#FF2E23] max-w-[210px] truncate shrink-0"
             >
               <option value="All">All Industries ({industries.length - 1})</option>
               {industries.filter(i => i !== 'All').map(i => (
@@ -538,7 +539,7 @@ export function LeadsPage() {
               <select
                 value={repFilter}
                 onChange={(e) => { setRepFilter(e.target.value); setVisibleCount(30); }}
-                className="hidden xl:block px-3 py-2 bg-slate-50 border border-slate-200/80 rounded-xl text-xs text-blue-700 font-bold focus:outline-none capitalize shrink-0"
+                className="hidden xl:block px-3 py-2 bg-white border border-[rgba(29,22,17,0.14)] rounded-xl text-xs text-[#FF2E23] font-ui font-bold focus:outline-none capitalize shrink-0"
               >
                 <option value="All">All Claims & Accounts</option>
                 <option value="Unclaimed">Unclaimed Accounts (New)</option>
@@ -552,7 +553,7 @@ export function LeadsPage() {
             {(cityFilter !== 'All' || industryFilter !== 'All' || repFilter !== 'All') && (
               <button
                 onClick={() => { setCityFilter('All'); setIndustryFilter('All'); setRepFilter('All'); }}
-                className="text-xs text-blue-600 hover:underline font-bold px-2 whitespace-nowrap shrink-0"
+                className="text-xs text-[#FF2E23] hover:underline font-ui font-bold px-2 whitespace-nowrap shrink-0"
               >
                 Reset
               </button>
@@ -607,16 +608,16 @@ export function LeadsPage() {
       {viewMode === 'cards' && (
         <div className="space-y-4">
           {displayedLeads.length === 0 ? (
-            <div className="py-20 text-center space-y-3 bg-white/80 backdrop-blur-md border border-dashed border-slate-200 rounded-3xl p-8 max-w-lg mx-auto shadow-2xs">
-              <Compass className="w-12 h-12 text-blue-500 mx-auto animate-pulse" />
-              <h3 className="text-lg font-black text-slate-900">No Prospects Found</h3>
-              <p className="text-xs text-slate-500 max-w-sm mx-auto leading-relaxed">
+            <div className="py-20 text-center space-y-3 bg-white border border-dashed border-[rgba(29,22,17,0.14)] rounded-3xl p-8 max-w-lg mx-auto shadow-xs">
+              <Compass className="w-12 h-12 text-[#FF2E23] mx-auto animate-pulse" />
+              <h3 className="text-lg font-serif font-bold text-[#1D1611]">No Prospects Found</h3>
+              <p className="text-xs font-body text-[#5C4E40] max-w-sm mx-auto leading-relaxed">
                 No matching leads found for {industryFilter !== 'All' ? industryFilter : 'this sector'} in {cityFilter !== 'All' ? cityFilter : 'your region'}.
                 Launch SMB Radar to discover verified commercial offices and law chambers in real-time.
               </p>
               <Link
                 to={`/radar?industry=${encodeURIComponent(industryFilter !== 'All' ? industryFilter : '')}&city=${encodeURIComponent(cityFilter !== 'All' ? cityFilter : '')}`}
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold rounded-xl shadow-xs transition-all"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#FF2E23] hover:bg-[#E02015] text-white text-xs font-ui font-bold rounded-xl shadow-md shadow-[#FF2E23]/20 transition-all"
               >
                 <Compass className="w-4 h-4" />
                 <span>Launch SMB Radar Discovery</span>
@@ -635,21 +636,21 @@ export function LeadsPage() {
                   <div
                     key={lead.id}
                     onClick={() => openInspector(lead)}
-                    className="group relative bg-white/95 hover:bg-white backdrop-blur-2xl border border-slate-200/90 hover:border-blue-400/50 rounded-3xl p-6 shadow-xs hover:shadow-xl hover:shadow-blue-500/5 transition-all duration-300 flex flex-col justify-between space-y-4 cursor-pointer"
+                    className="group relative bg-white hover:bg-[#FAF6ED]/20 border border-[rgba(29,22,17,0.12)] hover:border-[#FF2E23]/40 rounded-3xl p-6 shadow-xs hover:shadow-xl hover:shadow-[#1D1611]/5 transition-all duration-300 flex flex-col justify-between space-y-4 cursor-pointer"
                   >
                     {/* Top Identity Block */}
                     <div className="space-y-3.5">
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex items-start gap-3.5 min-w-0">
-                          <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-100 border border-blue-200/80 text-blue-700 font-black text-base flex items-center justify-center shrink-0 shadow-2xs">
+                          <div className="w-12 h-12 rounded-2xl bg-[#FAF6ED] border border-[rgba(29,22,17,0.14)] text-[#1D1611] font-serif font-bold text-base flex items-center justify-center shrink-0 shadow-2xs">
                             {(lead.company || 'P').charAt(0).toUpperCase()}
                           </div>
                           
                           <div className="min-w-0 flex-1">
-                            <h3 className="font-black text-slate-900 text-base leading-snug truncate group-hover:text-blue-600 transition-colors">
+                            <h3 className="font-ui font-bold text-[#1D1611] text-base leading-snug truncate group-hover:text-[#FF2E23] transition-colors">
                               {lead.company}
                             </h3>
-                            <p className="text-xs text-slate-500 font-medium truncate mt-0.5">
+                            <p className="text-xs font-body text-[#5C4E40] truncate mt-0.5">
                               {lead.city} · {lead.industry}
                             </p>
                           </div>
@@ -658,17 +659,17 @@ export function LeadsPage() {
                         {/* Status Badges */}
                         <div className="flex flex-col items-end gap-1 shrink-0">
                           {hasWeb ? (
-                            <span className="px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-700 flex items-center gap-1 border border-slate-200">
-                              <Globe className="w-2.5 h-2.5 text-slate-500" /> Has Web
+                            <span className="px-2.5 py-0.5 rounded-md text-[10px] font-ui font-semibold bg-[#FAF6ED] text-[#5C4E40] flex items-center gap-1 border border-[rgba(29,22,17,0.14)]">
+                              <Globe className="w-2.5 h-2.5 text-[#5C4E40]" /> Has Web
                             </span>
                           ) : (
-                            <span className="px-2.5 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-50 text-amber-800 border border-amber-200/90 flex items-center gap-1">
+                            <span className="px-2.5 py-0.5 rounded-md text-[10px] font-bold font-badge uppercase tracking-[0.15em] bg-amber-50 text-amber-800 border border-amber-200/90 flex items-center gap-1">
                               Needs Website
                             </span>
                           )}
 
                           {fromRadar && (
-                            <span className="px-2 py-0.5 rounded-md text-[9px] font-black bg-blue-50 text-blue-700 border border-blue-200 flex items-center gap-1">
+                            <span className="px-2 py-0.5 rounded-md text-[9px] font-bold font-badge uppercase tracking-[0.15em] bg-[#FAF6ED] text-[#1D1611] border border-[rgba(29,22,17,0.14)] flex items-center gap-1">
                               Radar Sourced
                             </span>
                           )}
@@ -676,36 +677,36 @@ export function LeadsPage() {
                       </div>
 
                       {/* Middle Details Grid */}
-                      <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100 text-xs">
-                        <div className="p-2.5 rounded-2xl bg-slate-50/80 border border-slate-100">
-                          <span className="text-[9px] uppercase font-bold text-slate-400 block tracking-wider">Decision Maker</span>
-                          <span className="font-bold text-slate-800 truncate block mt-0.5">
+                      <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-[rgba(29,22,17,0.08)] text-xs">
+                        <div className="p-2.5 rounded-2xl bg-[#FAF6ED]/50 border border-[rgba(29,22,17,0.08)]">
+                          <span className="text-[9px] uppercase font-badge tracking-[0.15em] font-bold text-[#5C4E40] block">Decision Maker</span>
+                          <span className="font-ui font-bold text-[#1D1611] truncate block mt-0.5">
                             {lead.contactPerson || 'Decision Maker'}
                           </span>
                         </div>
 
-                        <div className="p-2.5 rounded-2xl bg-slate-50/80 border border-slate-100">
-                          <span className="text-[9px] uppercase font-bold text-slate-400 block tracking-wider">Target Retainer</span>
-                          <span className="font-black text-slate-900 font-numeric block mt-0.5">
+                        <div className="p-2.5 rounded-2xl bg-[#FAF6ED]/50 border border-[rgba(29,22,17,0.08)]">
+                          <span className="text-[9px] uppercase font-badge tracking-[0.15em] font-bold text-[#5C4E40] block">Target Retainer</span>
+                          <span className="font-ui font-bold text-[#1D1611] block mt-0.5">
                             ₹{(lead.value || 10000).toLocaleString('en-IN')}
                           </span>
                         </div>
                       </div>
 
                       {/* Pitch Angle Hook Card */}
-                      <div className="p-3.5 rounded-2xl bg-blue-50/40 border border-blue-100/80 text-xs text-slate-700 space-y-1">
-                        <span className="text-[9px] uppercase font-black text-blue-600 tracking-wider block">Pitch Angle</span>
-                        <p className="font-medium italic line-clamp-2 text-slate-600 text-[11px] leading-relaxed">
+                      <div className="p-3.5 rounded-2xl bg-[#FAF6ED]/70 border border-[rgba(29,22,17,0.12)] text-xs text-[#1D1611] space-y-1">
+                        <span className="text-[9px] uppercase font-badge tracking-[0.15em] font-bold text-[#FF2E23] block">Pitch Angle</span>
+                        <p className="font-body italic line-clamp-2 text-[#5C4E40] text-[11px] leading-relaxed">
                           "{lead.nextFollowUp || 'Pitch High-Converting Appointment & Web Presence'}"
                         </p>
                       </div>
 
                       {/* Stage & Claim Status */}
-                      <div className="flex items-center justify-between text-xs pt-1 border-t border-slate-100" onClick={(e) => e.stopPropagation()}>
+                      <div className="flex items-center justify-between text-xs pt-1 border-t border-[rgba(29,22,17,0.08)]" onClick={(e) => e.stopPropagation()}>
                         <select
                           value={lead.stage}
                           onChange={(e) => updateLeadStage(lead.id, e.target.value as LeadStage)}
-                          className={`px-3 py-1 rounded-xl text-[11px] font-bold border focus:outline-none cursor-pointer ${STAGE_STYLES[lead.stage] || 'bg-slate-50 text-slate-700'}`}
+                          className={`px-3 py-1 rounded-xl text-[11px] font-ui font-bold border focus:outline-none cursor-pointer ${STAGE_STYLES[lead.stage] || 'bg-white text-[#1D1611]'}`}
                         >
                           {STAGES.map(s => (
                             <option key={s} value={s}>{s}</option>
@@ -713,14 +714,14 @@ export function LeadsPage() {
                         </select>
 
                         {lead.stage === 'New' ? (
-                          <span className="text-[11px] font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-xl border border-slate-200">
+                          <span className="text-[11px] font-ui font-bold text-[#5C4E40] bg-[#FAF6ED] px-2.5 py-1 rounded-xl border border-[rgba(29,22,17,0.14)]">
                             Unclaimed
                           </span>
                         ) : (
-                          <span className={`text-[11px] font-bold px-2.5 py-1 rounded-xl border capitalize ${
+                          <span className={`text-[11px] font-ui font-bold px-2.5 py-1 rounded-xl border capitalize ${
                             isClaimedByMe 
-                              ? 'text-blue-700 bg-blue-50 border-blue-200' 
-                              : 'text-slate-700 bg-slate-100 border-slate-200'
+                              ? 'text-[#FF2E23] bg-[#FAF6ED] border-[#FF2E23]/30' 
+                              : 'text-[#1D1611] bg-[#FAF6ED] border-[rgba(29,22,17,0.14)]'
                           }`}>
                             {isClaimedByMe ? 'Claimed by You' : `Claimed: ${lead.assignedTo || 'Unassigned'}`}
                           </span>
@@ -800,10 +801,10 @@ export function LeadsPage() {
                         onClick={() => openInspector(lead)}
                       >
                         <td className="py-4 px-5">
-                          <span className="font-black text-slate-900 group-hover:text-blue-600 transition-colors block truncate max-w-[220px]">
+                          <span className="font-ui font-bold text-[#1D1611] group-hover:text-[#FF2E23] transition-colors block truncate max-w-[220px]">
                             {lead.company}
                           </span>
-                          <span className="text-[11px] text-slate-400 font-medium block truncate max-w-[220px]">
+                          <span className="text-[11px] font-body text-[#5C4E40] block truncate max-w-[220px]">
                             {lead.industry}
                           </span>
                         </td>
@@ -857,14 +858,14 @@ export function LeadsPage() {
 
                         <td className="py-4 px-4" onClick={(e) => e.stopPropagation()}>
                           {lead.stage === 'New' ? (
-                            <span className="px-2.5 py-1 rounded-xl text-[11px] font-bold text-slate-500 bg-slate-100 border border-slate-200">
+                            <span className="px-2.5 py-1 rounded-xl text-[11px] font-ui font-bold text-[#5C4E40] bg-[#FAF6ED] border border-[rgba(29,22,17,0.14)]">
                               Unclaimed
                             </span>
                           ) : (
-                            <span className={`px-2.5 py-1 rounded-xl text-[11px] font-bold capitalize inline-block ${
+                            <span className={`px-2.5 py-1 rounded-xl text-[11px] font-ui font-bold capitalize inline-block ${
                               isClaimedByMe 
-                                ? 'bg-blue-50 text-blue-700 border border-blue-200' 
-                                : 'bg-slate-100 text-slate-700 border border-slate-200'
+                                ? 'bg-[#FAF6ED] text-[#FF2E23] border border-[#FF2E23]/30' 
+                                : 'bg-[#FAF6ED] text-[#1D1611] border border-[rgba(29,22,17,0.14)]'
                             }`}>
                               {isClaimedByMe ? 'Claimed by You' : (lead.assignedTo || 'Unassigned')}
                             </span>
@@ -914,24 +915,24 @@ export function LeadsPage() {
       {viewMode === 'board' && (
         <div className="grid grid-cols-1 md:grid-cols-5 gap-4 overflow-x-auto pb-4">
           {[
-            { stage: 'New' as LeadStage, label: 'New Leads', color: 'border-blue-400 bg-blue-50/40 text-blue-800' },
-            { stage: 'Contacted' as LeadStage, label: 'Contacted', color: 'border-slate-300 bg-slate-50/50 text-slate-800' },
-            { stage: 'Meeting Scheduled' as LeadStage, label: 'Demo / Meeting', color: 'border-purple-400 bg-purple-50/40 text-purple-800' },
-            { stage: 'Proposal Sent' as LeadStage, label: 'Proposal Sent', color: 'border-amber-400 bg-amber-50/40 text-amber-800' },
-            { stage: 'Won' as LeadStage, label: 'Closed Won', color: 'border-emerald-400 bg-emerald-50/40 text-emerald-800' }
+            { stage: 'New' as LeadStage, label: 'New Leads', color: 'border-[rgba(29,22,17,0.2)] bg-[#FAF6ED] text-[#1D1611]' },
+            { stage: 'Contacted' as LeadStage, label: 'Contacted', color: 'border-amber-300 bg-amber-50/70 text-amber-900' },
+            { stage: 'Meeting Scheduled' as LeadStage, label: 'Demo / Meeting', color: 'border-purple-300 bg-purple-50/70 text-purple-900' },
+            { stage: 'Proposal Sent' as LeadStage, label: 'Proposal Sent', color: 'border-rose-300 bg-rose-50/70 text-rose-900' },
+            { stage: 'Won' as LeadStage, label: 'Closed Won', color: 'border-emerald-300 bg-emerald-50/70 text-emerald-900' }
           ].map(({ stage, label, color }) => {
             const columnLeads = displayedLeads.filter(l => l.stage === stage);
             const columnValue = columnLeads.reduce((acc, l) => acc + (l.value || 10000), 0);
 
             return (
-              <div key={stage} className="bg-slate-100/70 rounded-3xl p-3.5 border border-slate-200/80 flex flex-col min-w-[250px]">
+              <div key={stage} className="bg-white/80 rounded-3xl p-3.5 border border-[rgba(29,22,17,0.12)] flex flex-col min-w-[250px]">
                 {/* Column Header */}
                 <div className={`p-3.5 rounded-2xl border ${color} mb-3.5 flex items-center justify-between`}>
                   <div>
-                    <h3 className="font-black text-xs uppercase tracking-wider">{label}</h3>
-                    <span className="text-[10px] opacity-80 font-numeric font-bold">₹{(columnValue / 100000).toFixed(1)}L</span>
+                    <h3 className="font-badge uppercase tracking-[0.15em] font-bold text-xs">{label}</h3>
+                    <span className="text-[10px] opacity-80 font-ui font-bold">₹{(columnValue / 100000).toFixed(1)}L</span>
                   </div>
-                  <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-white/90 shadow-2xs">
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-bold font-ui bg-white shadow-2xs text-[#1D1611]">
                     {columnLeads.length}
                   </span>
                 </div>
@@ -939,7 +940,7 @@ export function LeadsPage() {
                 {/* Column Cards */}
                 <div className="space-y-3 flex-1 overflow-y-auto max-h-[620px] pr-0.5 no-scrollbar">
                   {columnLeads.length === 0 ? (
-                    <div className="p-8 text-center text-[11px] text-slate-400 font-medium italic">
+                    <div className="p-8 text-center text-[11px] text-[#5C4E40] font-body italic">
                       No accounts in this stage
                     </div>
                   ) : (
@@ -947,19 +948,19 @@ export function LeadsPage() {
                       <div
                         key={lead.id}
                         onClick={() => openInspector(lead)}
-                        className="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-2xs hover:shadow-xs hover:border-blue-300 transition-all cursor-pointer space-y-3"
+                        className="bg-[#FAF6ED]/40 rounded-2xl p-4 border border-[rgba(29,22,17,0.1)] shadow-2xs hover:shadow-xs hover:border-[#FF2E23]/40 transition-all cursor-pointer space-y-3"
                       >
                         <div>
-                          <h4 className="font-bold text-xs text-slate-900 leading-snug truncate">{lead.company}</h4>
-                          <p className="text-[10px] text-slate-500 font-medium truncate mt-0.5">{lead.city} · {lead.contactPerson}</p>
+                          <h4 className="font-ui font-bold text-xs text-[#1D1611] leading-snug truncate">{lead.company}</h4>
+                          <p className="text-[10px] font-body text-[#5C4E40] truncate mt-0.5">{lead.city} · {lead.contactPerson}</p>
                         </div>
 
-                        <div className="flex items-center justify-between text-[11px] pt-1.5 border-t border-slate-100">
-                          <span className="font-black text-slate-900 font-numeric">₹{(lead.value || 10000).toLocaleString('en-IN')}</span>
+                        <div className="flex items-center justify-between text-[11px] pt-1.5 border-t border-[rgba(29,22,17,0.08)]">
+                          <span className="font-ui font-bold text-[#1D1611]">₹{(lead.value || 10000).toLocaleString('en-IN')}</span>
                           {lead.stage === 'New' ? (
-                            <span className="text-[9px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full border border-slate-200">Unclaimed</span>
+                            <span className="text-[9px] font-ui font-bold text-[#5C4E40] bg-white px-2 py-0.5 rounded-full border border-[rgba(29,22,17,0.12)]">Unclaimed</span>
                           ) : (
-                            <span className="text-[9px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200 capitalize">
+                            <span className="text-[9px] font-ui font-bold text-[#FF2E23] bg-white px-2 py-0.5 rounded-full border border-[#FF2E23]/30 capitalize">
                               {lead.assignedTo?.toLowerCase() === currentUser?.username.toLowerCase() ? 'You' : lead.assignedTo}
                             </span>
                           )}
@@ -1102,7 +1103,7 @@ export function LeadsPage() {
                         onChange={(e) => setKeepUnclaimedOnNoAnswer(e.target.checked)}
                         className="sr-only peer"
                       />
-                      <div className="w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-600"></div>
+                      <div className="w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#FF2E23]"></div>
                     </label>
                   </div>
                 )}
@@ -1128,7 +1129,7 @@ export function LeadsPage() {
                     placeholder="e.g. Discussed advocate showcase portal, wants quote on WhatsApp"
                     value={callNote}
                     onChange={(e) => setCallNote(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 text-xs focus:outline-none focus:border-blue-500 font-medium"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-900 text-xs focus:outline-none focus:border-[#FF2E23] font-medium"
                   />
                 </div>
 
@@ -1314,69 +1315,69 @@ export function LeadsPage() {
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 animate-fade-in" />
           <Dialog.Content className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white rounded-3xl p-6 w-[92vw] max-w-lg shadow-2xl z-50 border border-slate-200 animate-scale-in">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
-              <Dialog.Title className="text-base font-black text-slate-900 flex items-center gap-2">
-                <Plus className="w-4 h-4 text-blue-600" /> New Commercial Prospect
+            <div className="flex items-center justify-between pb-3 border-b border-[rgba(29,22,17,0.08)] mb-4">
+              <Dialog.Title className="text-base font-serif font-bold text-[#1D1611] flex items-center gap-2">
+                <Plus className="w-4 h-4 text-[#FF2E23]" /> New Commercial Prospect
               </Dialog.Title>
               <Dialog.Close className="p-1 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100">
                 <X className="w-5 h-5" />
               </Dialog.Close>
             </div>
 
-            <form onSubmit={handleCreateLead} className="space-y-3.5 text-xs">
+            <form onSubmit={handleCreateLead} className="space-y-3.5 text-xs font-ui">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Company / Practice Name</label>
+                <label className="block text-xs font-bold text-[#1D1611] mb-1">Company / Practice Name</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Bangalore Juris Advocates & Partners"
                   value={newLeadForm.company}
                   onChange={(e) => setNewLeadForm({ ...newLeadForm, company: e.target.value })}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none font-medium text-slate-900"
+                  className="w-full px-3.5 py-2.5 bg-white border border-[rgba(29,22,17,0.16)] rounded-xl focus:outline-none focus:border-[#FF2E23] font-medium text-[#1D1611]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Decision Maker</label>
+                  <label className="block text-xs font-bold text-[#1D1611] mb-1">Decision Maker</label>
                   <input
                     type="text"
                     placeholder="e.g. Adv. Rajesh Iyer"
                     value={newLeadForm.contactPerson}
                     onChange={(e) => setNewLeadForm({ ...newLeadForm, contactPerson: e.target.value })}
-                    className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none font-medium text-slate-900"
+                    className="w-full px-3.5 py-2 bg-white border border-[rgba(29,22,17,0.16)] rounded-xl focus:outline-none focus:border-[#FF2E23] font-medium text-[#1D1611]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Phone Number</label>
+                  <label className="block text-xs font-bold text-[#1D1611] mb-1">Phone Number</label>
                   <input
                     type="tel"
                     required
                     placeholder="+91 98765 43210"
                     value={newLeadForm.phone}
                     onChange={(e) => setNewLeadForm({ ...newLeadForm, phone: e.target.value })}
-                    className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none font-medium text-slate-900"
+                    className="w-full px-3.5 py-2 bg-white border border-[rgba(29,22,17,0.16)] rounded-xl focus:outline-none focus:border-[#FF2E23] font-medium text-[#1D1611]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">City / Location</label>
+                  <label className="block text-xs font-bold text-[#1D1611] mb-1">City / Location</label>
                   <input
                     type="text"
                     placeholder="Bangalore, Mumbai..."
                     value={newLeadForm.city}
                     onChange={(e) => setNewLeadForm({ ...newLeadForm, city: e.target.value })}
-                    className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none font-medium text-slate-900"
+                    className="w-full px-3.5 py-2 bg-white border border-[rgba(29,22,17,0.16)] rounded-xl focus:outline-none focus:border-[#FF2E23] font-medium text-[#1D1611]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Industry</label>
+                  <label className="block text-xs font-bold text-[#1D1611] mb-1">Industry</label>
                   <select
                     value={newLeadForm.industry}
                     onChange={(e) => setNewLeadForm({ ...newLeadForm, industry: e.target.value })}
-                    className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none font-medium text-slate-900"
+                    className="w-full px-3.5 py-2 bg-white border border-[rgba(29,22,17,0.16)] rounded-xl focus:outline-none focus:border-[#FF2E23] font-medium text-[#1D1611]"
                   >
                     <option value="Legal & Law Chambers">Legal & Law Chambers</option>
                     <option value="Dental & Medical Clinics">Dental & Medical Clinics</option>
@@ -1391,13 +1392,13 @@ export function LeadsPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Existing Website (Leave empty if none)</label>
+                <label className="block text-xs font-bold text-[#1D1611] mb-1">Existing Website (Leave empty if none)</label>
                 <input
                   type="text"
                   placeholder="https://example.com (or leave empty)"
                   value={newLeadForm.website}
                   onChange={(e) => setNewLeadForm({ ...newLeadForm, website: e.target.value })}
-                  className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none font-medium text-slate-900"
+                  className="w-full px-3.5 py-2 bg-white border border-[rgba(29,22,17,0.16)] rounded-xl focus:outline-none focus:border-[#FF2E23] font-medium text-[#1D1611]"
                 />
               </div>
 
@@ -1405,13 +1406,13 @@ export function LeadsPage() {
                 <button
                   type="button"
                   onClick={() => setOpenAddModal(false)}
-                  className="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl transition-colors"
+                  className="flex-1 py-2.5 bg-[#FAF6ED] hover:bg-[#F7F1E5] text-[#1D1611] font-bold rounded-xl border border-[rgba(29,22,17,0.14)] transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-xs transition-colors"
+                  className="flex-1 py-2.5 bg-[#FF2E23] hover:bg-[#E02015] text-white font-bold rounded-xl shadow-md shadow-[#FF2E23]/20 transition-all"
                 >
                   Save Prospect
                 </button>

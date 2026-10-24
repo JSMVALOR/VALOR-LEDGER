@@ -154,6 +154,8 @@ type StoreContextType = {
   verifySecondFactorPin: (user: UserAccount, pin: string, remember?: boolean) => boolean;
   updateCredentials: (userId: string, newPassword: string, newPin: string) => void;
   createUser: (userData: Omit<UserAccount, 'id' | 'createdAt' | 'status' | 'avatar'>) => void;
+  updateUser: (userId: string, updates: Partial<UserAccount>) => void;
+  deleteUser: (userId: string) => void;
   logout: () => void;
   teamMembers: TeamMember[];
   
@@ -543,6 +545,37 @@ export const StoreProvider = ({ children }: { children: React.ReactNode }) => {
     logActivity('User account created:', `Created user ${newUser.username} as ${newUser.role}`);
   };
 
+  const updateUser = (userId: string, updates: Partial<UserAccount>) => {
+    if (!isSuperadmin) return;
+    setUsers(prev => prev.map(u => {
+      if (u.id === userId) {
+        const updated = { ...u, ...updates };
+        if (currentUser?.id === userId) {
+          setCurrentUser(updated);
+          localStorage.setItem('valor_active_session', JSON.stringify(updated));
+        }
+        return updated;
+      }
+      return u;
+    }));
+
+    if (isSupabaseConfigured && supabase) {
+      supabase.from('users').update(updates).eq('id', userId).then();
+    }
+    logActivity('User account updated:', `Updated settings for user ID ${userId}`);
+  };
+
+  const deleteUser = (userId: string) => {
+    if (!isSuperadmin) return;
+    const target = users.find(u => u.id === userId);
+    setUsers(prev => prev.filter(u => u.id !== userId));
+
+    if (isSupabaseConfigured && supabase) {
+      supabase.from('users').delete().eq('id', userId).then();
+    }
+    logActivity('User account deleted:', `Removed user ${target?.username || userId}`);
+  };
+
   const logout = () => {
     if (currentUser) {
       logActivity('User logout:', `${currentUser.name} signed out`);
@@ -553,17 +586,22 @@ export const StoreProvider = ({ children }: { children: React.ReactNode }) => {
   };
 
   const addLead = (leadData: Omit<Lead, 'id' | 'createdAt'>) => {
+    const defaultRep = currentUser ? currentUser.username : 'swaroop';
     const newLead: Lead = {
       ...leadData,
       id: Math.random().toString(36).substr(2, 9),
       createdAt: Date.now(),
-      assignedTo: leadData.assignedTo || (currentUser ? currentUser.username : 'swaroop'),
+      // Strict Invariant: Stage 'New' implies Unclaimed
+      assignedTo: leadData.stage === 'New' ? undefined : (leadData.assignedTo || defaultRep),
     };
     setLeads(prev => [newLead, ...prev]);
     logActivity('Created prospect:', newLead.company);
 
     if (isSupabaseConfigured && supabase) {
-      supabase.from('leads').insert([newLead]).then();
+      supabase.from('leads').insert([{
+        ...newLead,
+        assignedTo: newLead.assignedTo || null
+      }]).then();
     }
   };
 
@@ -573,7 +611,8 @@ export const StoreProvider = ({ children }: { children: React.ReactNode }) => {
       ...l,
       id: Math.random().toString(36).substr(2, 9),
       createdAt: Date.now() - (idx * 500),
-      assignedTo: l.assignedTo || defaultRep,
+      // Strict Invariant: Stage 'New' implies Unclaimed
+      assignedTo: l.stage === 'New' ? undefined : (l.assignedTo || defaultRep),
     }));
 
     setLeads(prev => [...newLeads, ...prev]);
@@ -581,7 +620,11 @@ export const StoreProvider = ({ children }: { children: React.ReactNode }) => {
 
     if (isSupabaseConfigured && supabase) {
       try {
-        await supabase.from('leads').insert(newLeads);
+        const supabaseRows = newLeads.map(l => ({
+          ...l,
+          assignedTo: l.assignedTo || null
+        }));
+        await supabase.from('leads').insert(supabaseRows);
       } catch (err) {
         console.error('Supabase batch insert error:', err);
       }
@@ -828,6 +871,8 @@ export const StoreProvider = ({ children }: { children: React.ReactNode }) => {
       verifySecondFactorPin,
       updateCredentials,
       createUser,
+      updateUser,
+      deleteUser,
       logout,
       teamMembers,
       leads: scopedLeads,
