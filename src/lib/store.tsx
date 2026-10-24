@@ -240,7 +240,13 @@ export const StoreProvider = ({ children }: { children: React.ReactNode }) => {
   const [leads, setLeads] = useState<Lead[]>(() => {
     const saved = localStorage.getItem('valor_leads_cache');
     if (saved) {
-      try { return JSON.parse(saved); } catch (e) { /* fallback */ }
+      try { 
+        const parsed = JSON.parse(saved) as Lead[];
+        return parsed.map(l => ({
+          ...l,
+          assignedTo: l.stage === 'New' ? undefined : (l.assignedTo || undefined)
+        }));
+      } catch (e) { /* fallback */ }
     }
     return [];
   });
@@ -348,7 +354,12 @@ export const StoreProvider = ({ children }: { children: React.ReactNode }) => {
       }
 
       if (leadsRes.data) {
-        setLeads(leadsRes.data as Lead[]);
+        // Enforce strict claiming invariant: If stage is 'New', it is strictly UNCLAIMED
+        const sanitizedLeads = (leadsRes.data as Lead[]).map(l => ({
+          ...l,
+          assignedTo: l.stage === 'New' ? undefined : (l.assignedTo || undefined)
+        }));
+        setLeads(sanitizedLeads);
       }
 
       if (companiesRes.data) {
@@ -388,10 +399,12 @@ export const StoreProvider = ({ children }: { children: React.ReactNode }) => {
       .channel('valor-realtime-channel')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'leads' }, payload => {
         if (payload.eventType === 'INSERT') {
-          const inserted = payload.new as Lead;
+          const raw = payload.new as Lead;
+          const inserted = { ...raw, assignedTo: raw.stage === 'New' ? undefined : (raw.assignedTo || undefined) };
           setLeads(prev => prev.some(l => l.id === inserted.id) ? prev : [inserted, ...prev]);
         } else if (payload.eventType === 'UPDATE') {
-          const updated = payload.new as Lead;
+          const raw = payload.new as Lead;
+          const updated = { ...raw, assignedTo: raw.stage === 'New' ? undefined : (raw.assignedTo || undefined) };
           setLeads(prev => prev.map(l => l.id === updated.id ? { ...l, ...updated } : l));
         } else if (payload.eventType === 'DELETE') {
           const oldId = (payload.old as any)?.id;
@@ -577,16 +590,34 @@ export const StoreProvider = ({ children }: { children: React.ReactNode }) => {
   };
 
   const updateLeadStage = (id: string, stage: LeadStage) => {
+    const caller = currentUser ? currentUser.username : 'swaroop';
+    // If status is marked 'New', it is UNCLAIMED. Otherwise claimed by active user if unassigned.
+    const newAssignedTo = stage === 'New' ? undefined : caller;
+
     setLeads(prev => prev.map(l => {
       if (l.id === id) {
         logActivity(`Moved deal to ${stage}:`, l.company);
-        return { ...l, stage, lastContactedAt: Date.now() };
+        return { 
+          ...l, 
+          stage, 
+          assignedTo: stage === 'New' ? undefined : (l.assignedTo || newAssignedTo),
+          lastContactedAt: Date.now() 
+        };
       }
       return l;
     }));
 
     if (isSupabaseConfigured && supabase) {
-      supabase.from('leads').update({ stage, lastContactedAt: Date.now() }).eq('id', id).then();
+      const updates: any = { stage, lastContactedAt: Date.now() };
+      if (stage === 'New') {
+        updates.assignedTo = null;
+      } else {
+        const currentTarget = leads.find(l => l.id === id);
+        if (!currentTarget?.assignedTo) {
+          updates.assignedTo = newAssignedTo;
+        }
+      }
+      supabase.from('leads').update(updates).eq('id', id).then();
     }
   };
 
@@ -638,7 +669,7 @@ export const StoreProvider = ({ children }: { children: React.ReactNode }) => {
 
         const updated = {
           ...l,
-          assignedTo: caller, // automatically claimed and assigned to caller!
+          assignedTo: finalStage === 'New' ? undefined : caller, // automatically claimed when status changes!
           stage: finalStage,
           lastContactedAt: now,
           notes: combinedNotes,
@@ -657,7 +688,7 @@ export const StoreProvider = ({ children }: { children: React.ReactNode }) => {
       const combinedNotes = target?.notes ? `${newNoteEntry}\n${target.notes}` : newNoteEntry;
 
       supabase.from('leads').update({
-        assignedTo: caller,
+        assignedTo: finalStage === 'New' ? null : caller,
         stage: finalStage,
         lastContactedAt: now,
         notes: combinedNotes,

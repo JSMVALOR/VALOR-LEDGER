@@ -109,6 +109,7 @@ export function LeadsPage() {
   const [activeCallLead, setActiveCallLead] = useState<Lead | null>(null);
   const [callModalOpen, setCallModalOpen] = useState(false);
   const [selectedOutcome, setSelectedOutcome] = useState<'interested' | 'callback' | 'no-answer' | 'rejected'>('interested');
+  const [keepUnclaimedOnNoAnswer, setKeepUnclaimedOnNoAnswer] = useState(true);
   const [callNote, setCallNote] = useState('');
   const [isSavingOutcome, setIsSavingOutcome] = useState(false);
   const [outcomeSavedSuccess, setOutcomeSavedSuccess] = useState(false);
@@ -172,13 +173,16 @@ export function LeadsPage() {
     return Boolean(isRecent || hasRadarNote);
   };
 
+  // Helper: Strict Claim Invariant — Lead is ONLY claimed if stage is NOT 'New' and has assigned rep
+  const isLeadClaimed = (lead: Lead) => lead.stage !== 'New' && Boolean(lead.assignedTo);
+
   // Counts for tabs & KPIs
   const countRadarFresh = useMemo(() => leads.filter(l => isRadarLead(l) && l.stage === 'New').length, [leads]);
   const countNoWebsite = useMemo(() => leads.filter(l => !l.website || l.website.trim() === '').length, [leads]);
   const countHasWebsite = useMemo(() => leads.filter(l => Boolean(l.website && l.website.trim().length > 3)).length, [leads]);
   const countMyLeads = useMemo(() => {
     if (!currentUser) return 0;
-    return leads.filter(l => (l.assignedTo || '').toLowerCase() === currentUser.username.toLowerCase()).length;
+    return leads.filter(l => isLeadClaimed(l) && (l.assignedTo || '').toLowerCase() === currentUser.username.toLowerCase()).length;
   }, [leads, currentUser]);
   const countMeetings = useMemo(() => leads.filter(l => l.stage === 'Meeting Scheduled' || l.stage === 'Qualified').length, [leads]);
   const countWon = useMemo(() => leads.filter(l => l.stage === 'Won').length, [leads]);
@@ -191,7 +195,7 @@ export function LeadsPage() {
     if (filterMode === 'has-website') return leads.filter(l => Boolean(l.website && l.website.trim().length > 3));
     if (filterMode === 'my-leads') {
       if (!currentUser) return leads;
-      return leads.filter(l => (l.assignedTo || '').toLowerCase() === currentUser.username.toLowerCase());
+      return leads.filter(l => isLeadClaimed(l) && (l.assignedTo || '').toLowerCase() === currentUser.username.toLowerCase());
     }
     if (filterMode === 'meetings') return leads.filter(l => l.stage === 'Meeting Scheduled' || l.stage === 'Qualified');
     if (filterMode === 'won') return leads.filter(l => l.stage === 'Won');
@@ -211,7 +215,11 @@ export function LeadsPage() {
 
       const matchesCity = cityFilter === 'All' || (l.city || '') === cityFilter;
       const matchesIndustry = industryFilter === 'All' || (l.industry || '') === industryFilter;
-      const matchesRep = repFilter === 'All' || (l.assignedTo || '').toLowerCase() === repFilter.toLowerCase();
+      const matchesRep = repFilter === 'All' 
+        ? true 
+        : repFilter === 'Unclaimed'
+          ? !isLeadClaimed(l)
+          : (isLeadClaimed(l) && (l.assignedTo || '').toLowerCase() === repFilter.toLowerCase());
 
       return matchesSearch && matchesCity && matchesIndustry && matchesRep;
     });
@@ -221,20 +229,12 @@ export function LeadsPage() {
     return displayedLeads.slice(0, visibleCount);
   }, [displayedLeads, visibleCount]);
 
-  // AUTO-CLAIM CALLING WORKFLOW
+  // 1-TAP OUTBOUND CALLING WORKFLOW
+  // Launches native dialer immediately and opens outcome logger
+  // Invariant: Lead remains UNCLAIMED until call outcome is saved and stage is moved out of 'New'!
   const handleInitiateCall = (lead: Lead) => {
-    const callerUsername = currentUser?.username || 'swaroop';
-    
-    // 1. Auto-claim lead to caller
-    assignLead(lead.id, callerUsername);
-
-    // 2. Advance to Contacted if New
-    if (lead.stage === 'New') {
-      updateLeadStage(lead.id, 'Contacted');
-    }
-
-    // 3. Launch dialer safely via temporary anchor
-    const cleanPhone = (lead.phone || '').replace(/[^0-9+]/g, '');
+    // 1. Launch dialer safely via temporary anchor
+    const cleanPhone = (lead.phone || '').split('/')[0].replace(/[^0-9+]/g, '');
     if (cleanPhone) {
       try {
         const link = document.createElement('a');
@@ -248,24 +248,22 @@ export function LeadsPage() {
       }
     }
 
-    // 4. Open 1-tap Call Outcome Logger sheet
-    setActiveCallLead({
-      ...lead,
-      assignedTo: callerUsername,
-      stage: lead.stage === 'New' ? 'Contacted' : lead.stage
-    });
+    // 2. Open 1-tap Call Outcome Logger sheet without premature assignment
+    setActiveCallLead(lead);
     setSelectedOutcome('interested');
+    setKeepUnclaimedOnNoAnswer(true);
     setCallNote('');
     setOutcomeSavedSuccess(false);
     setCallModalOpen(true);
   };
 
-  // WhatsApp Outreach (claims lead & launches WhatsApp pitch)
+  // WhatsApp Outreach (moves out of New to Contacted and claims)
   const handleInitiateWhatsApp = (lead: Lead) => {
     const callerUsername = currentUser?.username || 'swaroop';
-    assignLead(lead.id, callerUsername);
     if (lead.stage === 'New') {
       updateLeadStage(lead.id, 'Contacted');
+    } else {
+      assignLead(lead.id, callerUsername);
     }
     const url = getWhatsAppUrl(lead);
     window.open(url, '_blank', 'noreferrer');
@@ -279,7 +277,10 @@ export function LeadsPage() {
     let targetStage: LeadStage = 'Contacted';
     if (selectedOutcome === 'interested') targetStage = 'Meeting Scheduled';
     else if (selectedOutcome === 'callback') targetStage = 'Contacted';
-    else if (selectedOutcome === 'no-answer') targetStage = 'Contacted';
+    else if (selectedOutcome === 'no-answer') {
+      // If user chose to keep unclaimed for team retry
+      targetStage = keepUnclaimedOnNoAnswer ? 'New' : 'Contacted';
+    }
     else if (selectedOutcome === 'rejected') targetStage = 'Lost';
 
     recordCallOutcome(
@@ -295,7 +296,7 @@ export function LeadsPage() {
       setCallModalOpen(false);
       setActiveCallLead(null);
       setOutcomeSavedSuccess(false);
-    }, 700);
+    }, 600);
   };
 
   // Inspector Modal
@@ -539,9 +540,10 @@ export function LeadsPage() {
                 onChange={(e) => { setRepFilter(e.target.value); setVisibleCount(30); }}
                 className="hidden xl:block px-3 py-2 bg-slate-50 border border-slate-200/80 rounded-xl text-xs text-blue-700 font-bold focus:outline-none capitalize shrink-0"
               >
-                <option value="All">All Reps</option>
+                <option value="All">All Claims & Accounts</option>
+                <option value="Unclaimed">Unclaimed Accounts (New)</option>
                 {TEAM_MEMBERS.map(m => (
-                  <option key={m.id} value={m.id}>{m.name}</option>
+                  <option key={m.id} value={m.id}>{m.name} ({m.id})</option>
                 ))}
               </select>
             )}
@@ -625,7 +627,8 @@ export function LeadsPage() {
               {paginatedLeads.map((lead) => {
                 const hasWeb = Boolean(lead.website && lead.website.trim().length > 3);
                 const fromRadar = isRadarLead(lead);
-                const isClaimedByMe = currentUser && (lead.assignedTo || '').toLowerCase() === currentUser.username.toLowerCase();
+                const isClaimed = isLeadClaimed(lead);
+                const isClaimedByMe = isClaimed && currentUser && (lead.assignedTo || '').toLowerCase() === currentUser.username.toLowerCase();
                 const cleanPhone = (lead.phone || '').split('/')[0].replace(/[^0-9+]/g, '');
 
                 return (
@@ -709,13 +712,19 @@ export function LeadsPage() {
                           ))}
                         </select>
 
-                        <span className={`text-[11px] font-bold capitalize ${
-                          isClaimedByMe 
-                            ? 'text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-md border border-indigo-200' 
-                            : 'text-slate-500'
-                        }`}>
-                          {isClaimedByMe ? 'Claimed by You' : `Claimed: ${lead.assignedTo || 'Unclaimed'}`}
-                        </span>
+                        {lead.stage === 'New' ? (
+                          <span className="text-[11px] font-bold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-xl border border-slate-200">
+                            Unclaimed
+                          </span>
+                        ) : (
+                          <span className={`text-[11px] font-bold px-2.5 py-1 rounded-xl border capitalize ${
+                            isClaimedByMe 
+                              ? 'text-blue-700 bg-blue-50 border-blue-200' 
+                              : 'text-slate-700 bg-slate-100 border-slate-200'
+                          }`}>
+                            {isClaimedByMe ? 'Claimed by You' : `Claimed: ${lead.assignedTo || 'Unassigned'}`}
+                          </span>
+                        )}
                       </div>
                     </div>
 
@@ -781,7 +790,8 @@ export function LeadsPage() {
                   {paginatedLeads.map((lead) => {
                     const hasWeb = Boolean(lead.website && lead.website.trim().length > 3);
                     const cleanPhone = (lead.phone || '').split('/')[0].replace(/[^0-9+]/g, '');
-                    const isClaimedByMe = currentUser && (lead.assignedTo || '').toLowerCase() === currentUser.username.toLowerCase();
+                    const isClaimed = isLeadClaimed(lead);
+                    const isClaimedByMe = isClaimed && currentUser && (lead.assignedTo || '').toLowerCase() === currentUser.username.toLowerCase();
 
                     return (
                       <tr 
@@ -846,13 +856,19 @@ export function LeadsPage() {
                         </td>
 
                         <td className="py-4 px-4" onClick={(e) => e.stopPropagation()}>
-                          <span className={`px-2.5 py-1 rounded-xl text-[11px] font-bold capitalize inline-block ${
-                            isClaimedByMe 
-                              ? 'bg-indigo-50 text-indigo-700 border border-indigo-200' 
-                              : 'bg-slate-100 text-slate-700 border border-slate-200'
-                          }`}>
-                            {lead.assignedTo || 'Unclaimed'}
-                          </span>
+                          {lead.stage === 'New' ? (
+                            <span className="px-2.5 py-1 rounded-xl text-[11px] font-bold text-slate-500 bg-slate-100 border border-slate-200">
+                              Unclaimed
+                            </span>
+                          ) : (
+                            <span className={`px-2.5 py-1 rounded-xl text-[11px] font-bold capitalize inline-block ${
+                              isClaimedByMe 
+                                ? 'bg-blue-50 text-blue-700 border border-blue-200' 
+                                : 'bg-slate-100 text-slate-700 border border-slate-200'
+                            }`}>
+                              {isClaimedByMe ? 'Claimed by You' : (lead.assignedTo || 'Unassigned')}
+                            </span>
+                          )}
                         </td>
 
                         <td className="py-4 px-5 text-right" onClick={(e) => e.stopPropagation()}>
@@ -940,10 +956,12 @@ export function LeadsPage() {
 
                         <div className="flex items-center justify-between text-[11px] pt-1.5 border-t border-slate-100">
                           <span className="font-black text-slate-900 font-numeric">₹{(lead.value || 10000).toLocaleString('en-IN')}</span>
-                          {!lead.website ? (
-                            <span className="text-[9px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">No Website</span>
+                          {lead.stage === 'New' ? (
+                            <span className="text-[9px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full border border-slate-200">Unclaimed</span>
                           ) : (
-                            <span className="text-[9px] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded">Has Web</span>
+                            <span className="text-[9px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200 capitalize">
+                              {lead.assignedTo?.toLowerCase() === currentUser?.username.toLowerCase() ? 'You' : lead.assignedTo}
+                            </span>
                           )}
                         </div>
 
@@ -983,13 +1001,13 @@ export function LeadsPage() {
                 <div className="flex items-start justify-between border-b border-slate-100 pb-3">
                   <div>
                     <span className="text-[10px] font-black uppercase tracking-widest text-emerald-600">
-                      CALL INITIATED · CLAIMED BY {currentUser?.name || 'YOU'}
+                      DIALER ACTIVE · {activeCallLead.stage === 'New' ? 'UNCLAIMED PROSPECT' : `STAGE: ${activeCallLead.stage.toUpperCase()}`}
                     </span>
                     <h2 className="text-lg font-black text-slate-900 mt-0.5">
                       {activeCallLead.company}
                     </h2>
                     <p className="text-xs text-slate-500 font-medium">
-                      {activeCallLead.contactPerson} · {activeCallLead.phone}
+                      {activeCallLead.contactPerson || 'Decision Maker'} · {activeCallLead.phone}
                     </p>
                   </div>
                   <Dialog.Close className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100">
@@ -1048,7 +1066,7 @@ export function LeadsPage() {
                       <PhoneMissed className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
                       <div>
                         <span className="font-black text-xs block">No Answer</span>
-                        <span className="text-[10px] text-slate-500 font-medium block">Ringing / Busy / Switched off</span>
+                        <span className="text-[10px] text-slate-500 font-medium block">Ringing / Busy / Off</span>
                       </div>
                     </button>
 
@@ -1064,10 +1082,40 @@ export function LeadsPage() {
                       <PhoneOff className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
                       <div>
                         <span className="font-black text-xs block">Rejected</span>
-                        <span className="text-[10px] text-slate-500 font-medium block">Not interested / Close to Lost</span>
+                        <span className="text-[10px] text-slate-500 font-medium block">Not interested / Lost</span>
                       </div>
                     </button>
                   </div>
+                </div>
+
+                {/* If No Answer: Friendly Toggle to Keep Unclaimed or Claim */}
+                {selectedOutcome === 'no-answer' && (
+                  <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-3 text-xs">
+                    <div>
+                      <span className="font-bold text-slate-800 block">Keep in Unclaimed Pool?</span>
+                      <span className="text-[11px] text-slate-500 block">Stage remains 'New' so other reps can call</span>
+                    </div>
+                    <label className="relative inline-flex items-center cursor-pointer shrink-0">
+                      <input 
+                        type="checkbox" 
+                        checked={keepUnclaimedOnNoAnswer} 
+                        onChange={(e) => setKeepUnclaimedOnNoAnswer(e.target.checked)}
+                        className="sr-only peer"
+                      />
+                      <div className="w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-600"></div>
+                    </label>
+                  </div>
+                )}
+
+                {/* Pipeline Impact Summary Preview Pill */}
+                <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-[11px] flex items-center justify-between">
+                  <span className="text-slate-500 font-medium">Pipeline Action:</span>
+                  <span className="font-black text-slate-900">
+                    {selectedOutcome === 'interested' && 'Meeting Scheduled · Auto-Claimed to You'}
+                    {selectedOutcome === 'callback' && 'Contacted · Auto-Claimed to You'}
+                    {selectedOutcome === 'no-answer' && (keepUnclaimedOnNoAnswer ? 'Stage remains New · Remains Unclaimed' : 'Contacted · Auto-Claimed to You')}
+                    {selectedOutcome === 'rejected' && 'Closed Lost · Auto-Claimed to You'}
+                  </span>
                 </div>
 
                 {/* Optional Note Field */}
@@ -1182,7 +1230,12 @@ export function LeadsPage() {
                       onChange={(e) => {
                         const newStage = e.target.value as LeadStage;
                         updateLeadStage(detailLead.id, newStage);
-                        setDetailLead({ ...detailLead, stage: newStage });
+                        const caller = currentUser?.username || 'swaroop';
+                        setDetailLead({ 
+                          ...detailLead, 
+                          stage: newStage,
+                          assignedTo: newStage === 'New' ? undefined : (detailLead.assignedTo || caller)
+                        });
                       }}
                       className="px-3 py-1 rounded-xl border border-slate-200 text-xs font-bold text-slate-800"
                     >
@@ -1193,20 +1246,26 @@ export function LeadsPage() {
                   </div>
 
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-slate-700">Claimed By:</span>
-                    <select
-                      value={detailLead.assignedTo || 'swaroop'}
-                      onChange={(e) => {
-                        const newRep = e.target.value;
-                        assignLead(detailLead.id, newRep);
-                        setDetailLead({ ...detailLead, assignedTo: newRep });
-                      }}
-                      className="px-3 py-1 rounded-xl border border-slate-200 text-xs font-bold text-slate-800 capitalize"
-                    >
-                      {TEAM_MEMBERS.map(m => (
-                        <option key={m.id} value={m.id}>{m.name}</option>
-                      ))}
-                    </select>
+                    <span className="font-bold text-slate-700">Claim Status:</span>
+                    {detailLead.stage === 'New' ? (
+                      <span className="px-3 py-1 rounded-xl bg-slate-100 text-slate-500 font-bold text-xs border border-slate-200">
+                        Unclaimed (Stage: New)
+                      </span>
+                    ) : (
+                      <select
+                        value={detailLead.assignedTo || 'swaroop'}
+                        onChange={(e) => {
+                          const newRep = e.target.value;
+                          assignLead(detailLead.id, newRep);
+                          setDetailLead({ ...detailLead, assignedTo: newRep });
+                        }}
+                        className="px-3 py-1 rounded-xl border border-slate-200 text-xs font-bold text-slate-800 capitalize"
+                      >
+                        {TEAM_MEMBERS.map(m => (
+                          <option key={m.id} value={m.id}>{m.name}</option>
+                        ))}
+                      </select>
+                    )}
                   </div>
                 </div>
 

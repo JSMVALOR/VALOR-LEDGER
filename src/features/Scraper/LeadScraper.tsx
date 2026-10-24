@@ -259,7 +259,7 @@ export function LeadScraper() {
         nextFollowUp: hasWeb ? preset.pitchHas : preset.pitchNeeds,
         email: hasWeb ? `contact@${cleanSlug}.in` : '',
         website,
-        assignedTo: rep,
+        assignedTo: undefined, // Enforce invariant: New leads enter as Unclaimed until outreach
         notes: !hasWeb 
           ? 'Scraped via SMB Discovery Engine. Active commercial business with physical office & direct phone, but NO website. Goldmine candidate for ₹10,000 package.'
           : 'Scraped via SMB Discovery Engine. Existing website detected. High-probability prospect for 2026 mobile UX redesign.',
@@ -557,18 +557,12 @@ export function LeadScraper() {
 
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                Assigned Sales Rep
+                Initial Pipeline Allocation
               </label>
-              <select
-                value={assignedRep}
-                onChange={(e) => setAssignedRep(e.target.value)}
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-900 focus:outline-none"
-              >
-                <option value="round-robin">Round-Robin (Auto Team Balance)</option>
-                {TEAM_MEMBERS.map(m => (
-                  <option key={m.id} value={m.id}>{m.name} ({m.id})</option>
-                ))}
-              </select>
+              <div className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 flex items-center justify-between">
+                <span>Unclaimed Pool (Stage: New)</span>
+                <span className="text-[10px] text-blue-600 font-extrabold uppercase bg-blue-50 px-2 py-0.5 rounded-md border border-blue-200">Open to All Reps</span>
+              </div>
             </div>
           </div>
 
