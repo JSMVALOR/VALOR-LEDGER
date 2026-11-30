@@ -4,7 +4,8 @@ import { useSearchParams, Link } from 'react-router-dom';
 import { useStore } from '../../lib/store';
 import { supabase } from '../../lib/supabase';
 import { buildUsWhatsAppMessage, buildUsEmailPitch, normalizePhoneToE164, plainTextToValorHtml, } from '../../lib/outreach/us-templates';
-const WA_ENGINE_URL = import.meta.env.VITE_WHATSAPP_ENGINE_URL || 'http://localhost:3006';
+const WA_ENGINE_URL = import.meta.env.VITE_WHATSAPP_ENGINE_URL ||
+    (import.meta.env.PROD ? 'https://valor-ledger.onrender.com' : 'http://localhost:3006');
 const EMAIL_ENGINE_URL = import.meta.env.VITE_MAILER_ENGINE_URL ||
     import.meta.env.VITE_EMAIL_ENGINE_URL ||
     (import.meta.env.PROD ? '' : 'http://localhost:3002');

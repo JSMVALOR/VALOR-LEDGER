@@ -3,7 +3,9 @@
  */
 const DEFAULT_WA_BASE =
   (typeof import.meta !== 'undefined' && import.meta.env?.VITE_WHATSAPP_ENGINE_URL) ||
-  'http://localhost:3006';
+  (typeof import.meta !== 'undefined' && import.meta.env?.PROD
+    ? 'https://valor-ledger.onrender.com'
+    : 'http://localhost:3006');
 
 export function getWaConfig() {
   const baseUrl =
