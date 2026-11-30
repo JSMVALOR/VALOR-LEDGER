@@ -9,6 +9,16 @@ const WA_ENGINE_URL = import.meta.env.VITE_WHATSAPP_ENGINE_URL ||
 const EMAIL_ENGINE_URL = import.meta.env.VITE_MAILER_ENGINE_URL ||
     import.meta.env.VITE_EMAIL_ENGINE_URL ||
     (import.meta.env.PROD ? '' : 'http://localhost:3002');
+const WA_API_KEY = import.meta.env.VITE_WA_API_KEY || (typeof localStorage !== 'undefined' && localStorage.getItem('valor_wa_api_key')) || '';
+const EMAIL_API_KEY = import.meta.env.VITE_EMAIL_SERVICE_API_KEY || (typeof localStorage !== 'undefined' && localStorage.getItem('valor_mailer_api_key')) || '';
+const waHeaders = (extra = {}) => ({
+    ...extra,
+    ...(WA_API_KEY ? { 'x-api-key': WA_API_KEY } : {}),
+});
+const mailHeaders = (extra = {}) => ({
+    ...extra,
+    ...(EMAIL_API_KEY ? { 'x-api-key': EMAIL_API_KEY } : {}),
+});
 const LOCAL_CHAT_STORAGE_KEY = 'valor_comms_client_messages_v1';
 const PRESET_TEMPLATES = [
     {
@@ -115,7 +125,9 @@ export function Comms() {
     // Fetch Engine Statuses + Client Chats
     const fetchEngineStatus = async () => {
         try {
-            const res = await fetch(`${WA_ENGINE_URL}/api/whatsapp/status`);
+            const res = await fetch(`${WA_ENGINE_URL}/api/whatsapp/status`, {
+                headers: waHeaders(),
+            });
             if (res.ok) {
                 const data = await res.json();
                 setWaStatus(data.status || 'DISCONNECTED');
@@ -124,14 +136,17 @@ export function Comms() {
             }
             else {
                 setWaStatus('DISCONNECTED');
+                setWaError(`WhatsApp auth/status error (HTTP ${res.status})`);
             }
         }
         catch {
             setWaStatus('DISCONNECTED');
-            setWaError('WhatsApp engine offline (start Backend/whatsapp-engine on :3005)');
+            setWaError(`WhatsApp engine offline (${WA_ENGINE_URL})`);
         }
         try {
-            const res = await fetch(`${EMAIL_ENGINE_URL}/api/email-health`);
+            const res = await fetch(`${EMAIL_ENGINE_URL}/api/email-health`, {
+                headers: mailHeaders(),
+            });
             if (res.ok) {
                 const data = await res.json();
                 setEmailHealth({
@@ -149,7 +164,9 @@ export function Comms() {
     };
     const fetchClientChats = async () => {
         try {
-            const res = await fetch(`${WA_ENGINE_URL}/api/whatsapp/client-chats`);
+            const res = await fetch(`${WA_ENGINE_URL}/api/whatsapp/client-chats`, {
+                headers: waHeaders(),
+            });
             if (res.ok) {
                 const data = await res.json();
                 if (Array.isArray(data.messages) && data.messages.length > 0) {
@@ -238,11 +255,11 @@ export function Comms() {
         const tail = phoneTail(activeClient.phone);
         try {
             if (chatChannel === 'whatsapp') {
-                const toPhone = normalizePhoneToE164(activeClient.phone, '91') || activeClient.phone;
+                const toPhone = normalizePhoneToE164(activeClient.phone, '1') || activeClient.phone;
                 try {
                     await fetch(`${WA_ENGINE_URL}/api/whatsapp/client-chats/send`, {
                         method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
+                        headers: waHeaders({ 'Content-Type': 'application/json' }),
                         body: JSON.stringify({
                             to_phone: toPhone,
                             message: body,
@@ -276,7 +293,7 @@ export function Comms() {
                 try {
                     await fetch(`${EMAIL_ENGINE_URL}/api/send-email`, {
                         method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
+                        headers: mailHeaders({ 'Content-Type': 'application/json' }),
                         body: JSON.stringify({
                             to_email: activeClient.email,
                             subject,
@@ -359,11 +376,11 @@ export function Comms() {
                 .replace(/\{company\}/gi, lead.company)
                 .replace(/\{contact\}/gi, lead.contactPerson || 'Team');
             if ((broadcastChannel === 'whatsapp' || broadcastChannel === 'both') && lead.phone) {
-                const toPhone = normalizePhoneToE164(lead.phone, '91') || lead.phone;
+                const toPhone = normalizePhoneToE164(lead.phone, '1') || lead.phone;
                 try {
                     await fetch(`${WA_ENGINE_URL}/api/whatsapp/client-chats/send`, {
                         method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
+                        headers: waHeaders({ 'Content-Type': 'application/json' }),
                         body: JSON.stringify({
                             to_phone: toPhone,
                             message: waText,
@@ -401,7 +418,7 @@ export function Comms() {
                 try {
                     await fetch(`${EMAIL_ENGINE_URL}/api/send-email`, {
                         method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
+                        headers: mailHeaders({ 'Content-Type': 'application/json' }),
                         body: JSON.stringify({
                             to_email: lead.email,
                             subject: finalSubject,
@@ -435,10 +452,10 @@ export function Comms() {
     const handleProcessQueue = async () => {
         try {
             if (queueChannel === 'whatsapp') {
-                await fetch(`${WA_ENGINE_URL}/api/whatsapp/process-queue`, { method: 'POST' });
+                await fetch(`${WA_ENGINE_URL}/api/whatsapp/process-queue`, { method: 'POST', headers: waHeaders() });
             }
             else {
-                await fetch(`${EMAIL_ENGINE_URL}/api/email/queue/process`, { method: 'POST' });
+                await fetch(`${EMAIL_ENGINE_URL}/api/email/queue/process`, { method: 'POST', headers: mailHeaders() });
             }
         }
         catch {
@@ -462,7 +479,7 @@ export function Comms() {
     };
     const handleWaLogout = async () => {
         try {
-            await fetch(`${WA_ENGINE_URL}/api/whatsapp/logout`, { method: 'POST' });
+            await fetch(`${WA_ENGINE_URL}/api/whatsapp/logout`, { method: 'POST', headers: waHeaders() });
             setTimeout(fetchEngineStatus, 1000);
         }
         catch {

@@ -92,8 +92,9 @@ export function buildUsEmailPitch(lead) {
   return { subject, bodyText, bodyHtml: `${bodyParagraphs}${signatureHtml}` };
 }
 
-export function plainTextToValorHtml(text) {
-  const safe = String(text || '').trim();
+export function plainTextToValorHtml(textOrSubject, maybeBody) {
+  const raw = maybeBody !== undefined ? maybeBody : textOrSubject;
+  const safe = String(raw || '').trim();
   const paragraphs = safe
     .split(/\n\n+/)
     .map(
