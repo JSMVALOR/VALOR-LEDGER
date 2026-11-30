@@ -279,9 +279,21 @@ async function startWhatsApp() {
     clearReconnectTimer();
     
     try {
-        const useSupabaseAuthState = require('./supabaseAuthState');
-        const sessionName = process.env.NODE_ENV === 'production' ? 'baileys_session' : 'baileys_session_dev';
-        const { state, saveCreds } = await useSupabaseAuthState(supabase, sessionName);
+        let state, saveCreds;
+        let useSupabase = false;
+        try {
+            const { error: probeErr } = await supabase.from('whatsapp_auth').select('id').limit(1);
+            if (!probeErr) useSupabase = true;
+        } catch { /* fallback to file auth */ }
+
+        if (useSupabase) {
+            const useSupabaseAuthState = require('./supabaseAuthState');
+            const sessionName = process.env.NODE_ENV === 'production' ? 'baileys_session' : 'baileys_session_dev';
+            ({ state, saveCreds } = await useSupabaseAuthState(supabase, sessionName));
+        } else {
+            console.log('[WA] whatsapp_auth table not found in Supabase — using local .baileys_auth file session');
+            ({ state, saveCreds } = await useMultiFileAuthState(AUTH_DIR));
+        }
 
         sock = makeWASocket({
             auth: {

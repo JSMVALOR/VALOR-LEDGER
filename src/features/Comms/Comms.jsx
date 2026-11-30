@@ -7,7 +7,7 @@ import { buildUsWhatsAppMessage, buildUsEmailPitch, normalizePhoneToE164, plainT
 const WA_ENGINE_URL = import.meta.env.VITE_WHATSAPP_ENGINE_URL || 'http://localhost:3006';
 const EMAIL_ENGINE_URL = import.meta.env.VITE_MAILER_ENGINE_URL ||
     import.meta.env.VITE_EMAIL_ENGINE_URL ||
-    'http://localhost:3002';
+    (import.meta.env.PROD ? '' : 'http://localhost:3002');
 const LOCAL_CHAT_STORAGE_KEY = 'valor_comms_client_messages_v1';
 const PRESET_TEMPLATES = [
     {

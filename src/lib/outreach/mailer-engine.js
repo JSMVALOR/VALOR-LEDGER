@@ -4,7 +4,7 @@
  */
 const DEFAULT_MAILER_BASE =
   (typeof import.meta !== 'undefined' && import.meta.env?.VITE_MAILER_ENGINE_URL) ||
-  'http://localhost:3002';
+  (typeof import.meta !== 'undefined' && import.meta.env?.PROD ? '' : 'http://localhost:3002');
 
 export function getMailerConfig() {
   const baseUrl =
