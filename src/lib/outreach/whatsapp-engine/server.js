@@ -1054,7 +1054,8 @@ app.post('/api/whatsapp/client-chats/send', requireAuth, async (req, res) => {
     try {
         let sentDirect = false;
         if (sock && clientStatus === 'CONNECTED') {
-            const jid = formatJid(to_phone, false);
+            const cleanDigits = String(to_phone).replace(/[^0-9]/g, '');
+            const jid = `${cleanDigits}@s.whatsapp.net`;
             await sock.sendMessage(jid, { text: message });
             sentDirect = true;
             lastSentAt = new Date().toISOString();
