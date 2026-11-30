@@ -6,7 +6,7 @@ const cors = require('cors');
 const fs = require('fs');
 const qrcode = require('qrcode');
 const { createClient } = require('@supabase/supabase-js');
-const { default: makeWASocket, useMultiFileAuthState, DisconnectReason, makeCacheableSignalKeyStore, Browsers } = require('@whiskeysockets/baileys');
+const { default: makeWASocket, useMultiFileAuthState, DisconnectReason, makeCacheableSignalKeyStore, Browsers, fetchLatestBaileysVersion } = require('@whiskeysockets/baileys');
 const pino = require('pino');
 
 const app = express();
@@ -57,6 +57,9 @@ let reconnectTimer = null;
 let lastSentAt = null;
 let lastCredsSaveAt = null;
 let lastConnectAt = null;
+let lastDisconnectCode = null;
+let lastDisconnectReason = null;
+let pendingCredsSave = Promise.resolve();
 const ENGINE_VERSION = '2.1.0';
 
 const logger = pino({ level: 'silent' });
@@ -295,7 +298,16 @@ async function startWhatsApp() {
             ({ state, saveCreds } = await useMultiFileAuthState(AUTH_DIR));
         }
 
+        let version;
+        try {
+            const latest = await fetchLatestBaileysVersion();
+            version = latest.version;
+        } catch (vErr) {
+            console.log('[WA] fetchLatestBaileysVersion fallback:', vErr.message);
+        }
+
         sock = makeWASocket({
+            ...(version ? { version } : {}),
             auth: {
                 creds: state.creds,
                 keys: makeCacheableSignalKeyStore(state.keys, logger),
@@ -328,13 +340,15 @@ async function startWhatsApp() {
 
         // CRITICAL: Save credentials on every update — this is what keeps
         // the session alive across restarts and device switches
-        sock.ev.on('creds.update', async () => {
-            try {
-                await saveCreds();
-                lastCredsSaveAt = new Date().toISOString();
-            } catch (e) {
-                console.error('[WA] Failed to save credentials:', e.message);
-            }
+        sock.ev.on('creds.update', () => {
+            pendingCredsSave = (async () => {
+                try {
+                    await saveCreds();
+                    lastCredsSaveAt = new Date().toISOString();
+                } catch (e) {
+                    console.error('[WA] Failed to save credentials:', e.message);
+                }
+            })();
         });
 
         sock.ev.on('connection.update', async (update) => {
@@ -350,27 +364,23 @@ async function startWhatsApp() {
             if (connection === 'close') {
                 stopHeartbeat();
                 clearReconnectTimer();
+                await pendingCredsSave;
                 const statusCode = lastDisconnect?.error?.output?.statusCode;
-                const reason = lastDisconnect?.error?.output?.payload?.message || '';
-                
-                // Only consider truly logged out if status is 401 (loggedOut)
-                // Status 408 = timeout, 428 = connection lost, 440 = replaced
-                // 515 = restart required, 500/503 = server errors
-                // ALL of these should reconnect — only 401 is a real logout
+                const reason = lastDisconnect?.error?.output?.payload?.message || lastDisconnect?.error?.message || '';
+                lastDisconnectCode = statusCode || null;
+                lastDisconnectReason = reason || null;
+
+                const isRestartRequired = statusCode === DisconnectReason.restartRequired || statusCode === 515;
                 const isLoggedOut = statusCode === DisconnectReason.loggedOut;
-                // Also treat 440 (replaced by another device) as NOT a logout —
-                // this happens when WhatsApp's servers hiccup, not when the user
-                // actually unlinked from their phone
                 const shouldReconnect = !isLoggedOut;
-                
+
                 console.log(`[WA] Connection closed. Code: ${statusCode} | Reason: ${reason} | Reconnecting: ${shouldReconnect}`);
-                
+
                 clientStatus = 'DISCONNECTED';
                 qrDataURL = null;
                 qrIssuedAt = null;
 
                 if (isLoggedOut) {
-                    // User explicitly logged out from their phone
                     console.log('[WA] Explicitly logged out. Clearing auth for re-link.');
                     clientStatus = 'LOGGED_OUT';
                     try {
@@ -379,8 +389,10 @@ async function startWhatsApp() {
                         const helper = await useSupabaseAuthState(supabase, sessionName);
                         if (helper.clearSession) await helper.clearSession();
                     } catch(e) {}
-                    // Auto-restart to show QR again
                     reconnectTimer = setTimeout(() => startWhatsApp(), 3000);
+                } else if (isRestartRequired) {
+                    console.log('[WA] Stream restart required (515) after pairing — reconnecting immediately...');
+                    reconnectTimer = setTimeout(() => startWhatsApp(), 300);
                 } else if (shouldReconnect && reconnectAttempts < MAX_RECONNECT_ATTEMPTS) {
                     reconnectAttempts++;
                     // Exponential backoff: 1s, 2s, 4s, 8s... capped at 30s
@@ -525,6 +537,8 @@ app.get('/api/whatsapp/status', requireAuth, (req, res) => {
         status: clientStatus,
         qr: qrDataURL,
         qrIssuedAt,
+        lastDisconnectCode,
+        lastDisconnectReason,
     });
 });
 
