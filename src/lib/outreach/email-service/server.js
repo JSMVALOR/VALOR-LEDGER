@@ -281,7 +281,7 @@ app.post('/api/send-email', requireStaffAuth, async (req, res) => {
 
         for (const batch of batches) {
             const mailOptions = {
-                from: `"VALOR Digital" <${fromEmail}>`,
+                from: `"Swaroop | VALOR Digital" <${fromEmail}>`,
                 to: visibleRecipients ? batch : fromEmail,
                 subject: cleanSubject,
                 html: message_body
@@ -392,7 +392,7 @@ async function sendQueuedMail(row) {
     // Queue rows are normally one recipient.  BCC keeps the address private if
     // a caller inserted several; the visible To is the sender mailbox.
     await transporter.sendMail({
-        from: `"Prudentia College of Law" <${fromEmail}>`,
+        from: `"Swaroop | VALOR Digital" <${fromEmail}>`,
         to: recipients.length === 1 ? recipients[0] : fromEmail,
         bcc: recipients.length > 1 ? recipients : undefined,
         subject: row.subject,

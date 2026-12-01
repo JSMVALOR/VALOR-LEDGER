@@ -6,7 +6,7 @@ const cors = require('cors');
 const fs = require('fs');
 const qrcode = require('qrcode');
 const { createClient } = require('@supabase/supabase-js');
-const { default: makeWASocket, useMultiFileAuthState, DisconnectReason, makeCacheableSignalKeyStore, Browsers, fetchLatestBaileysVersion } = require('@whiskeysockets/baileys');
+const { default: makeWASocket, useMultiFileAuthState, DisconnectReason, makeCacheableSignalKeyStore, Browsers, fetchLatestBaileysVersion, fetchLatestWaWebVersion } = require('@whiskeysockets/baileys');
 const pino = require('pino');
 
 const app = express();
@@ -300,10 +300,17 @@ async function startWhatsApp() {
 
         let version;
         try {
-            const latest = await fetchLatestBaileysVersion();
-            version = latest.version;
+            const latest = typeof fetchLatestWaWebVersion === 'function'
+                ? await fetchLatestWaWebVersion()
+                : await fetchLatestBaileysVersion();
+            version = latest?.version;
+            if (!version) {
+                const fb = await fetchLatestBaileysVersion();
+                version = fb?.version;
+            }
+            console.log('[WA] Using WA Web version:', version);
         } catch (vErr) {
-            console.log('[WA] fetchLatestBaileysVersion fallback:', vErr.message);
+            console.log('[WA] fetchLatestWaWebVersion fallback:', vErr.message);
         }
 
         sock = makeWASocket({
