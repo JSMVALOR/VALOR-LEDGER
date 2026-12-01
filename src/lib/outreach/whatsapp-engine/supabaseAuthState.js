@@ -98,23 +98,26 @@ function healCreds(creds) {
 }
 
 module.exports = async (supabase, sessionName = 'baileys_session') => {
+    const rowId = (id) => `${sessionName}:${id}`;
+
     const writeData = async (data, id) => {
-        const value = JSON.stringify(encode(data));
-        const { error } = await supabase.from('whatsapp_auth').upsert({ session_name: sessionName, id, value });
+        const serialized = JSON.stringify(encode(data));
+        const { error } = await supabase
+            .from('whatsapp_auth')
+            .upsert({ id: rowId(id), data: serialized, updated_at: new Date().toISOString() });
         if (error) throw error;
     };
 
     const readData = async (id) => {
         const { data, error } = await supabase
             .from('whatsapp_auth')
-            .select('value')
-            .eq('session_name', sessionName)
-            .eq('id', id)
+            .select('data')
+            .eq('id', rowId(id))
             .maybeSingle();
-        if (error || !data) return null;
+        if (error || !data || data.data == null) return null;
         let parsed;
         try {
-            parsed = JSON.parse(data.value);
+            parsed = typeof data.data === 'string' ? JSON.parse(data.data) : data.data;
         } catch {
             return null;
         }
@@ -127,11 +130,11 @@ module.exports = async (supabase, sessionName = 'baileys_session') => {
     };
 
     const removeData = async (id) => {
-        await supabase.from('whatsapp_auth').delete().eq('session_name', sessionName).eq('id', id);
+        await supabase.from('whatsapp_auth').delete().eq('id', rowId(id));
     };
 
     const clearSession = async () => {
-        await supabase.from('whatsapp_auth').delete().eq('session_name', sessionName);
+        await supabase.from('whatsapp_auth').delete().like('id', `${sessionName}:%`);
     };
 
     let creds = await readData('creds');
