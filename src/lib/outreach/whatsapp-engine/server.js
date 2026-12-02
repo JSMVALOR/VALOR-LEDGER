@@ -1119,8 +1119,10 @@ app.delete('/api/whatsapp/queue/:id', requireAuth, async (req, res) => {
     }
 });
 
-// Run the queue every 5 seconds for faster responsiveness
-setInterval(processQueue, 5000);
+// Optional built-in poller (disabled by default when autonomous_queue_worker manages safe pacing)
+if (process.env.WA_ENABLE_QUEUE_POLLER === 'true') {
+    setInterval(processQueue, 5000);
+}
 
 // Reaper: rows stuck PROCESSING (crash mid-send) go back to PENDING.
 // Runs on boot and every 60s — nothing is ever silently lost.
