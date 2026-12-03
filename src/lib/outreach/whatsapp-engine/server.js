@@ -1062,7 +1062,15 @@ app.post('/api/whatsapp/client-chats/send', requireAuth, async (req, res) => {
         let sentDirect = false;
         if (sock && clientStatus === 'CONNECTED') {
             const cleanDigits = String(to_phone).replace(/[^0-9]/g, '');
-            const jid = `${cleanDigits}@s.whatsapp.net`;
+            const [waCheck] = await sock.onWhatsApp(cleanDigits).catch(() => []);
+            if (!waCheck || !waCheck.exists) {
+                return res.status(422).json({
+                    success: false,
+                    notOnWhatsApp: true,
+                    error: 'Number not registered on WhatsApp',
+                });
+            }
+            const jid = waCheck.jid || `${cleanDigits}@s.whatsapp.net`;
             await sock.sendMessage(jid, { text: message });
             sentDirect = true;
             lastSentAt = new Date().toISOString();
