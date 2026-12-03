@@ -1071,6 +1071,11 @@ app.post('/api/whatsapp/client-chats/send', requireAuth, async (req, res) => {
                 });
             }
             const jid = waCheck.jid || `${cleanDigits}@s.whatsapp.net`;
+            // Human-like typing simulation before sending
+            await sock.presenceSubscribe(jid).catch(() => {});
+            await sock.sendPresenceUpdate('composing', jid).catch(() => {});
+            await new Promise((r) => setTimeout(r, 2000 + Math.floor(Math.random() * 2000)));
+            await sock.sendPresenceUpdate('paused', jid).catch(() => {});
             await sock.sendMessage(jid, { text: message });
             sentDirect = true;
             lastSentAt = new Date().toISOString();
